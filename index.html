@@ -2,7 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#4a0818" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Rick Dresses" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="https://raw.githubusercontent.com/rick2k2/rd-image/refs/heads/main/Rick%20Dresses%20Dp.png"
+    />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
     <title>Rick Dresses | Makhaltore, Murshidabad</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -140,8 +159,16 @@
         isolation: isolate;
         color: #fff7df;
         background:
-          radial-gradient(ellipse at 50% 42%, rgba(137, 38, 61, 0.62), transparent 48%),
-          radial-gradient(ellipse at 12% 88%, rgba(214, 153, 59, 0.18), transparent 35%),
+          radial-gradient(
+            ellipse at 50% 42%,
+            rgba(137, 38, 61, 0.62),
+            transparent 48%
+          ),
+          radial-gradient(
+            ellipse at 12% 88%,
+            rgba(214, 153, 59, 0.18),
+            transparent 35%
+          ),
           linear-gradient(135deg, #21040d 0%, #4a0818 48%, #21040d 100%);
         animation: rdIntroFadeOut 450ms ease-in-out 2.55s forwards;
       }
@@ -154,29 +181,45 @@
         pointer-events: none;
       }
       #rd-intro-screen::before {
-        opacity: .34;
+        opacity: 0.34;
         background-image:
-          repeating-linear-gradient(45deg, transparent 0 25px, rgba(244, 203, 124, .28) 26px 27px, transparent 28px 52px),
-          repeating-linear-gradient(-45deg, transparent 0 25px, rgba(244, 203, 124, .19) 26px 27px, transparent 28px 52px);
+          repeating-linear-gradient(
+            45deg,
+            transparent 0 25px,
+            rgba(244, 203, 124, 0.28) 26px 27px,
+            transparent 28px 52px
+          ),
+          repeating-linear-gradient(
+            -45deg,
+            transparent 0 25px,
+            rgba(244, 203, 124, 0.19) 26px 27px,
+            transparent 28px 52px
+          );
         background-size: 74px 74px;
         animation: rdPatternDrift 3s linear infinite;
       }
       #rd-intro-screen::after {
         inset: 0;
-        opacity: .48;
-        background: radial-gradient(circle at center, transparent 0 25%, rgba(0,0,0,.34) 100%);
+        opacity: 0.48;
+        background: radial-gradient(
+          circle at center,
+          transparent 0 25%,
+          rgba(0, 0, 0, 0.34) 100%
+        );
       }
       .rd-intro-frame {
         position: relative;
         width: min(88vw, 560px);
         padding: 42px 25px 35px;
         text-align: center;
-        border: 1px solid rgba(246, 211, 145, .45);
+        border: 1px solid rgba(246, 211, 145, 0.45);
         border-radius: 24px;
-        background: rgba(31, 4, 13, .32);
-        box-shadow: 0 25px 90px rgba(0,0,0,.34), inset 0 0 35px rgba(246,211,145,.06);
+        background: rgba(31, 4, 13, 0.32);
+        box-shadow:
+          0 25px 90px rgba(0, 0, 0, 0.34),
+          inset 0 0 35px rgba(246, 211, 145, 0.06);
         backdrop-filter: blur(7px);
-        animation: rdIntroFrameIn 700ms cubic-bezier(.2,.8,.2,1) both;
+        animation: rdIntroFrameIn 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
       }
       .rd-intro-frame::before,
       .rd-intro-frame::after {
@@ -185,55 +228,77 @@
         top: 13px;
         color: #f6d391;
         font-size: 15px;
-        opacity: .9;
+        opacity: 0.9;
       }
-      .rd-intro-frame::before { left: 16px; }
-      .rd-intro-frame::after { right: 16px; }
+      .rd-intro-frame::before {
+        left: 16px;
+      }
+      .rd-intro-frame::after {
+        right: 16px;
+      }
       .rd-intro-emblem {
         width: 78px;
         height: 78px;
         display: grid;
         place-items: center;
         margin: 0 auto 20px;
-        border: 1px solid rgba(246, 211, 145, .82);
+        border: 1px solid rgba(246, 211, 145, 0.82);
         border-radius: 50%;
         color: #ffe7ad;
-        font: 800 25px/1 Georgia, serif;
+        font:
+          800 25px/1 Georgia,
+          serif;
         letter-spacing: -2px;
-        text-shadow: 0 0 20px rgba(255, 217, 143, .55);
-        box-shadow: 0 0 0 7px rgba(246,211,145,.07), 0 0 35px rgba(246,211,145,.2);
+        text-shadow: 0 0 20px rgba(255, 217, 143, 0.55);
+        box-shadow:
+          0 0 0 7px rgba(246, 211, 145, 0.07),
+          0 0 35px rgba(246, 211, 145, 0.2);
         animation: rdEmblemPulse 1.6s ease-in-out infinite;
       }
       .rd-intro-kicker {
         margin: 0 0 10px;
         color: #eacb91;
-        font: 600 10px/1.5 Inter, sans-serif;
-        letter-spacing: .34em;
+        font:
+          600 10px/1.5 Inter,
+          sans-serif;
+        letter-spacing: 0.34em;
         text-transform: uppercase;
         animation: rdIntroRise 700ms 120ms both;
       }
       .rd-intro-title {
         margin: 0;
         color: #fff4d8;
-        font: 800 clamp(29px, 7vw, 48px)/1.1 Georgia, "Times New Roman", serif;
-        letter-spacing: .035em;
-        text-shadow: 0 3px 24px rgba(255, 210, 126, .22);
+        font:
+          800 clamp(29px, 7vw, 48px)/1.1 Georgia,
+          "Times New Roman",
+          serif;
+        letter-spacing: 0.035em;
+        text-shadow: 0 3px 24px rgba(255, 210, 126, 0.22);
         animation: rdIntroRise 800ms 230ms both;
       }
       .rd-intro-title span {
         display: inline-block;
-        background: linear-gradient(110deg, #fff8e8 12%, #e9bd6c 35%, #fff6da 52%, #c58a39 70%, #fff8e8 88%);
+        background: linear-gradient(
+          110deg,
+          #fff8e8 12%,
+          #e9bd6c 35%,
+          #fff6da 52%,
+          #c58a39 70%,
+          #fff8e8 88%
+        );
         background-size: 220% auto;
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
-        animation: rdTitleShimmer 1.9s ease-in-out .4s both;
+        animation: rdTitleShimmer 1.9s ease-in-out 0.4s both;
       }
       .rd-intro-subtitle {
         margin: 12px 0 24px;
-        color: rgba(255, 239, 207, .78);
-        font: 500 10px/1.5 Inter, sans-serif;
-        letter-spacing: .28em;
+        color: rgba(255, 239, 207, 0.78);
+        font:
+          500 10px/1.5 Inter,
+          sans-serif;
+        letter-spacing: 0.28em;
         text-transform: uppercase;
         animation: rdIntroRise 800ms 360ms both;
       }
@@ -243,7 +308,7 @@
         margin: 0 auto;
         overflow: hidden;
         border-radius: 99px;
-        background: rgba(255, 232, 190, .2);
+        background: rgba(255, 232, 190, 0.2);
       }
       .rd-intro-progress span {
         display: block;
@@ -252,53 +317,313 @@
         transform: scaleX(0);
         transform-origin: left center;
         background: linear-gradient(90deg, #bd843b, #fff0bd, #bd843b);
-        animation: rdIntroProgress 2.48s cubic-bezier(.4,0,.2,1) .04s forwards;
+        animation: rdIntroProgress 2.48s cubic-bezier(0.4, 0, 0.2, 1) 0.04s
+          forwards;
       }
       .rd-intro-welcome {
         margin: 12px 0 0;
-        color: rgba(255, 232, 190, .65);
-        font: 600 9px/1.5 Inter, sans-serif;
-        letter-spacing: .24em;
+        color: rgba(255, 232, 190, 0.65);
+        font:
+          600 9px/1.5 Inter,
+          sans-serif;
+        letter-spacing: 0.24em;
         text-transform: uppercase;
       }
       @keyframes rdIntroFadeOut {
-        to { opacity: 0; visibility: hidden; }
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
       }
       @keyframes rdPatternDrift {
-        from { transform: translate3d(0,0,0); }
-        to { transform: translate3d(37px,37px,0); }
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+        to {
+          transform: translate3d(37px, 37px, 0);
+        }
       }
       @keyframes rdIntroFrameIn {
-        from { opacity: 0; transform: translateY(16px) scale(.97); }
-        to { opacity: 1; transform: translateY(0) scale(1); }
+        from {
+          opacity: 0;
+          transform: translateY(16px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
       }
       @keyframes rdIntroRise {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
       @keyframes rdEmblemPulse {
-        0%, 100% { transform: scale(1); box-shadow: 0 0 0 7px rgba(246,211,145,.07), 0 0 24px rgba(246,211,145,.16); }
-        50% { transform: scale(1.045); box-shadow: 0 0 0 11px rgba(246,211,145,.035), 0 0 38px rgba(246,211,145,.3); }
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow:
+            0 0 0 7px rgba(246, 211, 145, 0.07),
+            0 0 24px rgba(246, 211, 145, 0.16);
+        }
+        50% {
+          transform: scale(1.045);
+          box-shadow:
+            0 0 0 11px rgba(246, 211, 145, 0.035),
+            0 0 38px rgba(246, 211, 145, 0.3);
+        }
       }
       @keyframes rdTitleShimmer {
-        0% { background-position: 100% center; }
-        100% { background-position: -120% center; }
+        0% {
+          background-position: 100% center;
+        }
+        100% {
+          background-position: -120% center;
+        }
       }
       @keyframes rdIntroProgress {
-        to { transform: scaleX(1); }
+        to {
+          transform: scaleX(1);
+        }
       }
       @media (max-width: 480px) {
-        .rd-intro-frame { padding: 36px 16px 30px; border-radius: 19px; }
-        .rd-intro-emblem { width: 68px; height: 68px; font-size: 22px; }
+        .rd-intro-frame {
+          padding: 36px 16px 30px;
+          border-radius: 19px;
+        }
+        .rd-intro-emblem {
+          width: 68px;
+          height: 68px;
+          font-size: 22px;
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         #rd-intro-screen::before,
         .rd-intro-emblem,
         .rd-intro-title span,
-        .rd-intro-progress span { animation: none !important; }
-        .rd-intro-progress span { transform: scaleX(1); }
+        .rd-intro-progress span {
+          animation: none !important;
+        }
+        .rd-intro-progress span {
+          transform: scaleX(1);
+        }
       }
 
+      /* Mobile-first readability and touch-friendly layout */
+      html {
+        font-size: 17px;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        min-width: 320px;
+      }
+      button,
+      a,
+      select {
+        touch-action: manipulation;
+      }
+      button,
+      select {
+        min-height: 42px;
+      }
+      input,
+      textarea {
+        font-size: 16px !important;
+      }
+      @media (max-width: 767px) {
+        html {
+          font-size: 17px;
+        }
+        body {
+          padding-bottom: env(safe-area-inset-bottom);
+        }
+        #top-announcement-bar {
+          font-size: 13px !important;
+        }
+        #main-navbar > div {
+          min-height: 66px;
+          height: auto;
+          padding-top: 9px;
+          padding-bottom: 9px;
+        }
+        #main-navbar > div > div:last-child {
+          max-width: 66vw;
+          overflow-x: auto;
+          overscroll-behavior-x: contain;
+          scrollbar-width: none;
+          padding: 2px 2px 5px;
+        }
+        #main-navbar > div > div:last-child::-webkit-scrollbar {
+          display: none;
+        }
+        #main-navbar button,
+        #main-navbar select {
+          min-height: 44px;
+        }
+        #storefront-view section h2 {
+          line-height: 1.18;
+        }
+        #catalog-section {
+          padding-left: 14px;
+          padding-right: 14px;
+        }
+        #category-filters {
+          max-width: 100%;
+        }
+        #product-grid {
+          gap: 14px;
+        }
+        #admin-view {
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+        #admin-view input,
+        #admin-view select,
+        #admin-view textarea {
+          min-height: 44px;
+        }
+        #admin-view button {
+          min-height: 42px;
+        }
+        .rd-intro-frame {
+          width: min(92vw, 560px);
+        }
+      }
+      @media (min-width: 768px) {
+        html {
+          font-size: 17px;
+        }
+      }
+      .product-open-card {
+        cursor: pointer;
+      }
+      .product-open-card:focus-visible {
+        outline: 3px solid var(--accent-secondary);
+        outline-offset: 3px;
+      }
+      .rd-detail-panel {
+        animation: rdDetailIn 0.22s ease-out both;
+      }
+      @keyframes rdDetailIn {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.99);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      @media (max-width: 767px) {
+        #nav-store-btn {
+          display: none !important;
+        }
+        #product-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 11px;
+        }
+        #product-grid > div {
+          min-width: 0;
+        }
+        #product-grid .product-card-image {
+          height: 190px;
+        }
+        #product-grid .product-card-body {
+          padding: 11px;
+        }
+        #product-grid .product-card-actions {
+          flex-direction: column;
+        }
+        #product-grid .product-card-actions button {
+          width: 100%;
+        }
+        #toast-container {
+          left: 12px;
+          right: 12px;
+          bottom: calc(12px + env(safe-area-inset-bottom));
+        }
+      }
+      @media (max-width: 380px) {
+        #product-grid {
+          grid-template-columns: 1fr;
+        }
+        #product-grid .product-card-image {
+          height: 250px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+        }
+      }
+
+      /* Compact carousel indicators and floating helper controls */
+      #special-offer-carousel-dots {
+        gap: 7px !important;
+        margin-top: 12px !important;
+      }
+      #special-offer-carousel-dots button {
+        width: 9px !important;
+        height: 9px !important;
+        min-width: 9px !important;
+        min-height: 9px !important;
+        padding: 0 !important;
+        border-radius: 999px !important;
+        transform: none !important;
+      }
+      #special-offer-carousel-dots button[aria-current="true"],
+      #special-offer-carousel-dots button.active {
+        width: 22px !important;
+        height: 9px !important;
+      }
+      #rd-ai-launcher {
+        max-width: calc(100vw - 28px);
+      }
+      @media (max-width: 767px) {
+        #rd-ai-launcher {
+          right: 14px;
+          bottom: 92px;
+        }
+        #rd-ai-panel {
+          right: 10px;
+          bottom: 150px;
+        }
+      }
+      #rd-ai-panel {
+        max-height: min(78vh, 620px);
+      }
+      #rd-ai-panel #rd-ai-messages {
+        min-height: 90px;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (max-width: 480px) {
+        #rd-ai-launcher {
+          right: 12px;
+          bottom: 12px;
+          padding: 10px 12px;
+          font-size: 12px;
+        }
+        #rd-ai-panel {
+          right: 10px;
+          bottom: 76px;
+        }
+        #rd-back-to-top {
+          left: 12px;
+          bottom: 12px;
+        }
+        #special-offer-carousel-dots {
+          margin-top: 9px !important;
+        }
+      }
     </style>
 
     <!-- Early Global Stubs: Guarantees zero ReferenceError before ES module loads -->
@@ -405,7 +730,11 @@
   </head>
   <body class="min-h-screen flex flex-col">
     <!-- Rick Dresses branded 3-second animated intro -->
-    <div id="rd-intro-screen" role="status" aria-label="Rick Dresses is loading">
+    <div
+      id="rd-intro-screen"
+      role="status"
+      aria-label="Rick Dresses is loading"
+    >
       <div class="rd-intro-frame">
         <div class="rd-intro-emblem" aria-hidden="true">RD</div>
         <p class="rd-intro-kicker">Welcome to</p>
@@ -420,9 +749,13 @@
         var intro = document.getElementById("rd-intro-screen");
         if (!intro) return;
         window.setTimeout(function () {
-          intro.addEventListener("animationend", function (event) {
-            if (event.animationName === "rdIntroFadeOut") intro.remove();
-          }, { once: true });
+          intro.addEventListener(
+            "animationend",
+            function (event) {
+              if (event.animationName === "rdIntroFadeOut") intro.remove();
+            },
+            { once: true },
+          );
           window.setTimeout(function () {
             if (intro && intro.parentNode) intro.remove();
           }, 520);
@@ -520,28 +853,6 @@
 
         <!-- Navigation Actions -->
         <div class="flex items-center gap-1.5 sm:gap-2">
-          <!-- Quick Language Selector -->
-          <select
-            id="header-lang-select"
-            onchange="setLanguage(this.value)"
-            title="Select Language"
-            class="px-2 py-1.5 rounded-xl text-xs font-bold theme-surface border cursor-pointer focus:outline-none"
-          >
-            <option value="en">EN</option>
-            <option value="bn">বাংলা</option>
-            <option value="hi">हिन्दी</option>
-          </select>
-
-          <!-- Storefront Button -->
-          <button
-            id="nav-store-btn"
-            onclick="switchView('store')"
-            class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold theme-muted border transition flex items-center gap-1.5"
-          >
-            <i data-lucide="store" class="w-4 h-4"></i>
-            <span class="hidden md:inline" data-i18n="nav_store">Store</span>
-          </button>
-
           <!-- User Settings Gear Button -->
           <button
             id="nav-settings-btn"
@@ -604,14 +915,6 @@
           </button>
 
           <!-- Admin Portal Button -->
-          <button
-            id="nav-admin-btn"
-            onclick="handleAdminNavClick()"
-            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold theme-accent-bg shadow-xs hover:opacity-95 transition flex items-center gap-1.5"
-          >
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
-            <span id="admin-nav-label" data-i18n="nav_admin">Admin</span>
-          </button>
         </div>
       </div>
     </header>
@@ -780,24 +1083,67 @@
       </section>
 
       <!-- LIVE SPECIAL OFFERS CAROUSEL (managed from Admin Panel) -->
-      <section id="special-offers-section" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4">
+      <section
+        id="special-offers-section"
+        class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4"
+      >
         <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
           <div>
-            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em]" style="color:var(--accent-secondary)">
-              <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <div
+              class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em]"
+              style="color: var(--accent-secondary)"
+            >
+              <span
+                class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"
+              ></span>
               <span>Live Special Offers</span>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-black theme-text-primary mt-1">Offers picked for you</h2>
-            <p class="text-sm theme-text-muted mt-1">Discover the latest styles and special collections at Rick Dresses.</p>
+            <h2 class="text-2xl sm:text-3xl font-black theme-text-primary mt-1">
+              Offers picked for you
+            </h2>
+            <p class="text-sm theme-text-muted mt-1">
+              Discover the latest styles and special collections at Rick
+              Dresses.
+            </p>
           </div>
-          <span class="text-[11px] font-bold px-3 py-1.5 rounded-full border theme-muted">Updated live from our store</span>
+          <span
+            class="text-[11px] font-bold px-3 py-1.5 rounded-full border theme-muted"
+            >Updated live from our store</span
+          >
         </div>
-        <div id="special-offer-carousel" class="relative overflow-hidden rounded-[1.6rem] border shadow-lg" style="background:linear-gradient(120deg,#4a0818,#7c1931 55%,#201018);">
-          <div id="special-offer-slide-content" class="grid md:grid-cols-2 min-h-[300px] md:min-h-[360px]"></div>
-          <button type="button" onclick="goToSpecialOfferSlide(-1)" aria-label="Previous special offer" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 text-white border border-white/30 flex items-center justify-center text-2xl">‹</button>
-          <button type="button" onclick="goToSpecialOfferSlide(1)" aria-label="Next special offer" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 text-white border border-white/30 flex items-center justify-center text-2xl">›</button>
+        <div
+          id="special-offer-carousel"
+          class="relative overflow-hidden rounded-[1.6rem] border shadow-lg"
+          style="
+            background: linear-gradient(120deg, #4a0818, #7c1931 55%, #201018);
+          "
+        >
+          <div
+            id="special-offer-slide-content"
+            class="grid md:grid-cols-2 min-h-[300px] md:min-h-[360px]"
+          ></div>
+          <button
+            type="button"
+            onclick="goToSpecialOfferSlide(-1)"
+            aria-label="Previous special offer"
+            class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 text-white border border-white/30 flex items-center justify-center text-2xl"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onclick="goToSpecialOfferSlide(1)"
+            aria-label="Next special offer"
+            class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 text-white border border-white/30 flex items-center justify-center text-2xl"
+          >
+            ›
+          </button>
         </div>
-        <div id="special-offer-carousel-dots" class="flex items-center justify-center gap-2 mt-4" aria-label="Special offer slides"></div>
+        <div
+          id="special-offer-carousel-dots"
+          class="flex items-center justify-center gap-2 mt-4"
+          aria-label="Special offer slides"
+        ></div>
       </section>
 
       <!-- Product Catalog Section -->
@@ -845,6 +1191,30 @@
           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
         ></div>
       </section>
+
+      <!-- PUBLIC CUSTOMER TESTIMONIALS -->
+      <section
+        id="customer-testimonials-section"
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12"
+      >
+        <div class="rounded-2xl border theme-surface p-5 sm:p-7">
+          <div class="text-center mb-5">
+            <p
+              class="text-xs font-bold uppercase tracking-widest theme-text-muted"
+            >
+              Real customer voices
+            </p>
+            <h2 class="text-2xl font-extrabold mt-1">Customer Love ❤️</h2>
+            <p class="text-sm theme-text-muted mt-1">
+              Rick Dresses-এর customer feedback
+            </p>
+          </div>
+          <div
+            id="customer-testimonials-grid"
+            class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"
+          ></div>
+        </div>
+      </section>
     </main>
 
     <!-- ===================================================================== -->
@@ -878,7 +1248,10 @@
           <p class="text-xs opacity-85 font-bengali">
             প্রোঃ- বিপদ ভঞ্জন সাহা • মাখালতোড়, মনসাতলা, মুর্শিদাবাদ
           </p>
-          <p id="firebase-debug-message" class="text-[11px] mt-2 opacity-90 font-mono break-words">
+          <p
+            id="firebase-debug-message"
+            class="text-[11px] mt-2 opacity-90 font-mono break-words"
+          >
             Database path: /artifacts/rick-dresses-store/public/data
           </p>
         </div>
@@ -1062,6 +1435,14 @@
           class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold theme-surface border whitespace-nowrap transition flex items-center gap-2"
         >
           <i data-lucide="qr-code" class="w-4 h-4"></i> QR & Payment
+        </button>
+        <button
+          onclick="switchAdminTab('reviews')"
+          id="tab-btn-reviews"
+          class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold theme-surface border whitespace-nowrap transition flex items-center gap-2"
+        >
+          <i data-lucide="message-square-heart" class="w-4 h-4"></i> Reviews &
+          Testimonials
         </button>
         <button
           onclick="switchAdminTab('admin-settings')"
@@ -1433,13 +1814,39 @@
                 collections paid, update order delivery status, or generate
                 bills.
               </p>
-              <button
-                id="order-sound-toggle"
-                type="button"
-                onclick="toggleOrderNotificationSound()"
-                class="mt-3 px-3 py-2 rounded-lg border theme-surface text-xs font-bold"
-                aria-pressed="false"
-              >🔔 Enable new-order sound</button>
+              <div class="mt-3 flex flex-wrap items-center gap-2">
+                <button
+                  id="order-sound-toggle"
+                  type="button"
+                  onclick="toggleOrderNotificationSound()"
+                  class="px-3 py-2 rounded-lg border theme-surface text-xs font-bold"
+                  aria-pressed="false"
+                >
+                  🔔 Enable new-order sound
+                </button>
+                <select
+                  id="order-tone-select"
+                  onchange="selectOrderNotificationTone(this.value)"
+                  class="px-3 py-2 rounded-lg border theme-surface text-xs font-bold"
+                  aria-label="Choose notification tone"
+                >
+                  <option value="classic">Classic</option>
+                  <option value="bell">Bright Bell</option>
+                  <option value="chime">Soft Chime</option>
+                  <option value="alert">Urgent Alert</option>
+                  <option value="digital">Digital Pulse</option>
+                  <option value="marimba">Marimba</option>
+                  <option value="double">Double Ding</option>
+                  <option value="gentle">Gentle</option>
+                </select>
+                <button
+                  type="button"
+                  onclick="previewOrderNotificationTone()"
+                  class="px-3 py-2 rounded-lg theme-accent-btn text-xs font-bold"
+                >
+                  ▶ Preview
+                </button>
+              </div>
             </div>
           </div>
           <div id="admin-orders-list" class="space-y-4"></div>
@@ -2126,6 +2533,100 @@
       </div>
 
       <!-- ================================================================= -->
+      <!-- ADMIN TAB: CUSTOMER REVIEWS & TESTIMONIALS (separate page)       -->
+      <!-- ================================================================= -->
+      <div id="admin-tab-reviews" class="admin-tab-content hidden space-y-6">
+        <section class="rounded-2xl border theme-surface p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl font-extrabold">
+                Customer Reviews Management
+              </h3>
+              <p class="text-sm theme-text-muted">
+                Customer product reviews দেখুন, প্রয়োজনে delete করুন।
+              </p>
+            </div>
+            <span
+              id="admin-review-count"
+              class="text-sm font-bold theme-accent-bg px-3 py-1 rounded-full"
+              >0 reviews</span
+            >
+          </div>
+          <div id="admin-product-reviews-list" class="space-y-3"></div>
+        </section>
+        <section class="rounded-2xl border theme-surface p-5 sm:p-6 space-y-4">
+          <div>
+            <h3 class="text-xl font-extrabold">Add Customer Testimonial</h3>
+            <p class="text-sm theme-text-muted">
+              দোকানের customer feedback এখানে যোগ করলে website-এর testimonial
+              section-এ সবাই দেখতে পাবে।
+            </p>
+          </div>
+          <form
+            onsubmit="adminAddTestimonial(event)"
+            class="grid sm:grid-cols-2 gap-3"
+          >
+            <input
+              id="testimonial-customer-name"
+              required
+              maxlength="70"
+              placeholder="Customer name"
+              class="p-3 rounded-xl border theme-muted"
+            />
+            <select
+              id="testimonial-rating"
+              class="p-3 rounded-xl border theme-muted"
+            >
+              <option value="5">★★★★★ 5 stars</option>
+              <option value="4">★★★★☆ 4 stars</option>
+              <option value="3">★★★☆☆ 3 stars</option>
+              <option value="2">★★☆☆☆ 2 stars</option>
+              <option value="1">★☆☆☆☆ 1 star</option>
+            </select>
+            <select
+              id="testimonial-source"
+              class="p-3 rounded-xl border theme-muted"
+            >
+              <option value="Rick Dresses Customer">
+                Rick Dresses Customer
+              </option>
+              <option value="Google feedback (manually added)">
+                Google feedback (manually added)
+              </option>
+            </select>
+            <input
+              id="testimonial-google-url"
+              type="url"
+              placeholder="Google review link (optional)"
+              class="p-3 rounded-xl border theme-muted"
+            />
+            <textarea
+              id="testimonial-comment"
+              required
+              maxlength="700"
+              rows="3"
+              placeholder="Customer feedback / review"
+              class="sm:col-span-2 p-3 rounded-xl border theme-muted"
+            ></textarea>
+            <button
+              class="sm:col-span-2 rounded-xl theme-accent-bg font-bold py-3"
+            >
+              Publish Testimonial
+            </button>
+          </form>
+          <p class="text-xs theme-text-muted">
+            Google reviews সরাসরি Google থেকে auto-import হচ্ছে না। Customer-এর
+            অনুমতি নিয়ে review text ও public Google link manually যোগ করুন;
+            source label-টি স্পষ্টভাবে দেখানো হবে।
+          </p>
+          <div class="border-t theme-muted pt-4">
+            <h4 class="font-bold mb-3">Published Testimonials</h4>
+            <div id="admin-testimonials-list" class="space-y-3"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================= -->
       <!-- ADMIN TAB 7: ADMIN SPECIAL SETTINGS (PIN & ADMIN THEME)           -->
       <!-- ================================================================= -->
       <div
@@ -2240,90 +2741,257 @@
         </div>
       </div>
       <!-- ADMIN TAB: LIVE SPECIAL OFFERS CAROUSEL MANAGEMENT -->
-      <div id="admin-tab-special-offers" class="admin-tab-content hidden space-y-6">
+      <div
+        id="admin-tab-special-offers"
+        class="admin-tab-content hidden space-y-6"
+      >
         <div class="rounded-2xl p-5 sm:p-6 border theme-surface shadow-xs">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div class="flex items-center gap-2">
-                <i data-lucide="images" class="w-5 h-5" style="color:var(--accent-secondary)"></i>
-                <h3 class="text-xl font-extrabold theme-text-primary">Live Special Offers Carousel</h3>
+                <i
+                  data-lucide="images"
+                  class="w-5 h-5"
+                  style="color: var(--accent-secondary)"
+                ></i>
+                <h3 class="text-xl font-extrabold theme-text-primary">
+                  Live Special Offers Carousel
+                </h3>
               </div>
-              <p class="text-sm theme-text-muted mt-1 max-w-3xl">Create and manage promotional slides shown on the customer homepage. Changes sync through Firebase Realtime Database and appear on visitors' screens live.</p>
+              <p class="text-sm theme-text-muted mt-1 max-w-3xl">
+                Create and manage promotional slides shown on the customer
+                homepage. Changes sync through Firebase Realtime Database and
+                appear on visitors' screens live.
+              </p>
             </div>
-            <span id="special-offers-sync-status" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">Firebase live sync</span>
+            <span
+              id="special-offers-sync-status"
+              class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/25"
+              >Firebase live sync</span
+            >
           </div>
           <div class="grid lg:grid-cols-12 gap-6 mt-6">
-            <div class="lg:col-span-5 rounded-2xl border theme-muted p-4 sm:p-5">
+            <div
+              class="lg:col-span-5 rounded-2xl border theme-muted p-4 sm:p-5"
+            >
               <div class="flex items-center justify-between gap-2 mb-4">
-                <h4 id="special-offer-form-heading" class="font-extrabold theme-text-primary">Add New Offer Slide</h4>
-                <button type="button" onclick="resetSpecialOfferForm()" class="text-xs font-bold underline theme-text-secondary">Clear form</button>
+                <h4
+                  id="special-offer-form-heading"
+                  class="font-extrabold theme-text-primary"
+                >
+                  Add New Offer Slide
+                </h4>
+                <button
+                  type="button"
+                  onclick="resetSpecialOfferForm()"
+                  class="text-xs font-bold underline theme-text-secondary"
+                >
+                  Clear form
+                </button>
               </div>
-              <form id="special-offer-form" onsubmit="handleSaveSpecialOffer(event)" class="space-y-3">
-                <input type="hidden" id="special-offer-id" value="">
+              <form
+                id="special-offer-form"
+                onsubmit="handleSaveSpecialOffer(event)"
+                class="space-y-3"
+              >
+                <input type="hidden" id="special-offer-id" value="" />
                 <div>
-                  <label for="special-offer-title" class="text-xs font-bold theme-text-secondary block mb-1">Main heading *</label>
-                  <input id="special-offer-title" type="text" maxlength="80" required placeholder="e.g. Festive Fashion, Special Prices" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface">
+                  <label
+                    for="special-offer-title"
+                    class="text-xs font-bold theme-text-secondary block mb-1"
+                    >Main heading *</label
+                  >
+                  <input
+                    id="special-offer-title"
+                    type="text"
+                    maxlength="80"
+                    required
+                    placeholder="e.g. Festive Fashion, Special Prices"
+                    class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"
+                  />
                 </div>
                 <div>
-                  <label for="special-offer-badge" class="text-xs font-bold theme-text-secondary block mb-1">Small offer label</label>
-                  <input id="special-offer-badge" type="text" maxlength="36" placeholder="e.g. LIMITED TIME OFFER" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface">
+                  <label
+                    for="special-offer-badge"
+                    class="text-xs font-bold theme-text-secondary block mb-1"
+                    >Small offer label</label
+                  >
+                  <input
+                    id="special-offer-badge"
+                    type="text"
+                    maxlength="36"
+                    placeholder="e.g. LIMITED TIME OFFER"
+                    class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"
+                  />
                 </div>
                 <div>
-                  <label for="special-offer-subtitle" class="text-xs font-bold theme-text-secondary block mb-1">Subtitle</label>
-                  <input id="special-offer-subtitle" type="text" maxlength="100" placeholder="A short line below the heading" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface">
+                  <label
+                    for="special-offer-subtitle"
+                    class="text-xs font-bold theme-text-secondary block mb-1"
+                    >Subtitle</label
+                  >
+                  <input
+                    id="special-offer-subtitle"
+                    type="text"
+                    maxlength="100"
+                    placeholder="A short line below the heading"
+                    class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"
+                  />
                 </div>
                 <div>
-                  <label for="special-offer-description" class="text-xs font-bold theme-text-secondary block mb-1">Description</label>
-                  <textarea id="special-offer-description" rows="3" maxlength="260" placeholder="Tell customers about this collection or offer..." class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></textarea>
+                  <label
+                    for="special-offer-description"
+                    class="text-xs font-bold theme-text-secondary block mb-1"
+                    >Description</label
+                  >
+                  <textarea
+                    id="special-offer-description"
+                    rows="3"
+                    maxlength="260"
+                    placeholder="Tell customers about this collection or offer..."
+                    class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"
+                  ></textarea>
                 </div>
                 <div>
-                  <label for="special-offer-image-file" class="text-xs font-bold theme-text-secondary block mb-1">Upload banner image *</label>
-                  <input id="special-offer-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="handleSpecialOfferImageSelected(this)" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface file:mr-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-amber-100 file:text-amber-900 file:font-bold">
-                  <input id="special-offer-image-url" type="hidden" value="">
-                  <p id="special-offer-image-help" class="text-[11px] theme-text-muted mt-1">Choose an image from your device. It will upload to Firebase Storage and its link will be saved automatically. Recommended size: wide 1200 × 700; maximum file size: 10 MB.</p>
-                  <p id="special-offer-upload-status" class="text-[11px] font-semibold theme-text-secondary mt-1" aria-live="polite">No image selected yet.</p>
-                  <img id="special-offer-image-preview" src="https://placehold.co/900x500/4a0818/fde68a?text=Offer+Image+Preview" alt="Offer image preview" class="mt-2 w-full h-32 object-cover rounded-xl border theme-surface" onerror="this.src='https://placehold.co/900x500/4a0818/fde68a?text=Image+Not+Available'">
+                  <label
+                    for="special-offer-image-file"
+                    class="text-xs font-bold theme-text-secondary block mb-1"
+                    >Upload banner image *</label
+                  >
+                  <input
+                    id="special-offer-image-file"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
+                    onchange="handleSpecialOfferImageSelected(this)"
+                    class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface file:mr-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-amber-100 file:text-amber-900 file:font-bold"
+                  />
+                  <input id="special-offer-image-url" type="hidden" value="" />
+                  <p
+                    id="special-offer-image-help"
+                    class="text-[11px] theme-text-muted mt-1"
+                  >
+                    Choose an image from your device. It will upload to Firebase
+                    Storage and its link will be saved automatically.
+                    Recommended size: wide 1200 × 700; maximum file size: 10 MB.
+                  </p>
+                  <p
+                    id="special-offer-upload-status"
+                    class="text-[11px] font-semibold theme-text-secondary mt-1"
+                    aria-live="polite"
+                  >
+                    No image selected yet.
+                  </p>
+                  <img
+                    id="special-offer-image-preview"
+                    src="https://placehold.co/900x500/4a0818/fde68a?text=Offer+Image+Preview"
+                    alt="Offer image preview"
+                    class="mt-2 w-full h-32 object-cover rounded-xl border theme-surface"
+                    onerror="
+                      this.src =
+                        'https://placehold.co/900x500/4a0818/fde68a?text=Image+Not+Available'
+                    "
+                  />
                 </div>
                 <div class="grid sm:grid-cols-2 gap-3">
                   <div>
-                    <label for="special-offer-button-text" class="text-xs font-bold theme-text-secondary block mb-1">Button text</label>
-                    <input id="special-offer-button-text" type="text" maxlength="24" value="Explore Collection" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface">
+                    <label
+                      for="special-offer-button-text"
+                      class="text-xs font-bold theme-text-secondary block mb-1"
+                      >Button text</label
+                    >
+                    <input
+                      id="special-offer-button-text"
+                      type="text"
+                      maxlength="24"
+                      value="Explore Collection"
+                      class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"
+                    />
                   </div>
                   <div>
-                    <label for="special-offer-button-link" class="text-xs font-bold theme-text-secondary block mb-1">Button link</label>
-                    <input id="special-offer-button-link" type="text" maxlength="500" value="#catalog-section" placeholder="#catalog-section or https://..." class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface">
+                    <label
+                      for="special-offer-button-link"
+                      class="text-xs font-bold theme-text-secondary block mb-1"
+                      >Button link</label
+                    >
+                    <input
+                      id="special-offer-button-link"
+                      type="text"
+                      maxlength="500"
+                      value="#catalog-section"
+                      placeholder="#catalog-section or https://..."
+                      class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"
+                    />
                   </div>
                 </div>
-                <label class="flex items-center gap-2 text-sm font-semibold theme-text-primary py-1">
-                  <input id="special-offer-active" type="checkbox" checked class="w-4 h-4 accent-emerald-600">
+                <label
+                  class="flex items-center gap-2 text-sm font-semibold theme-text-primary py-1"
+                >
+                  <input
+                    id="special-offer-active"
+                    type="checkbox"
+                    checked
+                    class="w-4 h-4 accent-emerald-600"
+                  />
                   Show this slide on the live storefront
                 </label>
                 <div class="flex gap-2 pt-1">
-                  <button id="special-offer-save-btn" type="submit" class="flex-1 py-2.5 rounded-xl theme-accent-bg font-bold text-sm">Save Offer Slide</button>
-                  <button type="button" onclick="resetSpecialOfferForm()" class="px-4 py-2.5 rounded-xl border theme-surface font-bold text-sm">Cancel</button>
+                  <button
+                    id="special-offer-save-btn"
+                    type="submit"
+                    class="flex-1 py-2.5 rounded-xl theme-accent-bg font-bold text-sm"
+                  >
+                    Save Offer Slide
+                  </button>
+                  <button
+                    type="button"
+                    onclick="resetSpecialOfferForm()"
+                    class="px-4 py-2.5 rounded-xl border theme-surface font-bold text-sm"
+                  >
+                    Cancel
+                  </button>
                 </div>
               </form>
             </div>
             <div class="lg:col-span-7 space-y-4">
               <div class="flex items-center justify-between gap-3">
                 <div>
-                  <h4 class="font-extrabold theme-text-primary">Your Offer Slides</h4>
-                  <p class="text-xs theme-text-muted mt-0.5">Reorder slides, edit content, or switch each slide on/off.</p>
+                  <h4 class="font-extrabold theme-text-primary">
+                    Your Offer Slides
+                  </h4>
+                  <p class="text-xs theme-text-muted mt-0.5">
+                    Reorder slides, edit content, or switch each slide on/off.
+                  </p>
                 </div>
-                <span id="special-offers-count" class="text-xs font-bold px-3 py-1.5 rounded-full theme-muted">0 slides</span>
+                <span
+                  id="special-offers-count"
+                  class="text-xs font-bold px-3 py-1.5 rounded-full theme-muted"
+                  >0 slides</span
+                >
               </div>
               <div id="admin-special-offers-list" class="space-y-3">
-                <div class="text-sm theme-text-muted text-center py-10 rounded-xl border theme-muted">Loading offers...</div>
+                <div
+                  class="text-sm theme-text-muted text-center py-10 rounded-xl border theme-muted"
+                >
+                  Loading offers...
+                </div>
               </div>
               <div class="rounded-xl border p-4 theme-muted">
-                <p class="text-xs font-bold theme-text-primary">How live carousel works</p>
-                <p class="text-xs theme-text-secondary mt-1 leading-relaxed">Active slides rotate automatically every 5 seconds. Customers can also move between slides using arrows and dots. Your changes are saved under <span class="font-mono">/artifacts/rick-dresses-store/public/data/specialOffers</span>.</p>
+                <p class="text-xs font-bold theme-text-primary">
+                  How live carousel works
+                </p>
+                <p class="text-xs theme-text-secondary mt-1 leading-relaxed">
+                  Active slides rotate automatically every 5 seconds. Customers
+                  can also move between slides using arrows and dots. Your
+                  changes are saved under
+                  <span class="font-mono"
+                    >/artifacts/rick-dresses-store/public/data/specialOffers</span
+                  >.
+                </p>
               </div>
             </div>
           </div>
         </div>
       </div>
-
     </main>
 
     <!-- ===================================================================== -->
@@ -2659,6 +3327,132 @@
               </div>
             </div>
           </div>
+
+          <div
+            class="p-3 rounded-xl border theme-muted flex items-center justify-between gap-3"
+          >
+            <div>
+              <p class="text-sm font-extrabold theme-text-primary">
+                Storefront
+              </p>
+              <p class="text-xs theme-text-muted">
+                ফোন থেকেই সরাসরি দোকানে ফিরে যান
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="
+                closeModal('user-settings-modal');
+                switchView('store');
+              "
+              class="px-4 py-2 rounded-xl theme-accent-bg text-sm font-bold flex items-center gap-2"
+            >
+              <i data-lucide="store" class="w-4 h-4"></i> Open Store
+            </button>
+          </div>
+          <!-- Settings hub shortcuts: all secondary navigation lives here -->
+          <section class="p-4 rounded-2xl border theme-muted space-y-3">
+            <h4 class="text-sm font-extrabold theme-text-primary">
+              Quick Settings & Store Tools
+            </h4>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <button
+                type="button"
+                onclick="setLanguage('en')"
+                class="px-3 py-2.5 rounded-xl border theme-surface text-xs font-bold"
+              >
+                English
+              </button>
+              <button
+                type="button"
+                onclick="setLanguage('bn')"
+                class="px-3 py-2.5 rounded-xl border theme-surface text-xs font-bold font-bengali"
+              >
+                বাংলা
+              </button>
+              <button
+                type="button"
+                onclick="setLanguage('hi')"
+                class="px-3 py-2.5 rounded-xl border theme-surface text-xs font-bold font-hindi"
+              >
+                हिन्दी
+              </button>
+              <button
+                type="button"
+                onclick="setBrightnessMode('light')"
+                class="px-3 py-2.5 rounded-xl border theme-surface text-xs font-bold"
+              >
+                ☀️ Brightness
+              </button>
+              <button
+                type="button"
+                onclick="
+                  closeModal('user-settings-modal');
+                  switchView('store');
+                "
+                class="px-3 py-2.5 rounded-xl border theme-surface text-xs font-bold"
+              >
+                🏬 Store
+              </button>
+              <button
+                type="button"
+                id="settings-install-app-btn"
+                onclick="installRickDressesApp()"
+                class="px-3 py-2.5 rounded-xl border theme-surface text-xs font-bold"
+              >
+                ⬇️ Install App
+              </button>
+              <button
+                type="button"
+                id="settings-admin-btn"
+                onclick="
+                  closeModal('user-settings-modal');
+                  handleAdminNavClick();
+                "
+                class="px-3 py-2.5 rounded-xl border theme-surface text-xs font-bold"
+              >
+                🛡️ Admin Panel
+              </button>
+            </div>
+            <div
+              id="settings-notification-tools"
+              class="hidden border-t pt-3 space-y-2"
+            >
+              <label class="text-xs font-bold theme-text-secondary"
+                >Admin notification tone</label
+              >
+              <div class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onclick="toggleOrderNotificationSound()"
+                  class="px-3 py-2 rounded-lg border theme-surface text-xs font-bold"
+                >
+                  🔔 Enable / Disable Sound
+                </button>
+                <select
+                  id="settings-order-tone-select"
+                  onchange="selectOrderNotificationTone(this.value)"
+                  class="px-3 py-2 rounded-lg border theme-surface text-xs font-bold"
+                >
+                  <option value="classic">Classic</option>
+                  <option value="bell">Bright Bell</option>
+                  <option value="chime">Soft Chime</option>
+                  <option value="alert">Urgent Alert</option>
+                  <option value="digital">Digital Pulse</option>
+                  <option value="marimba">Marimba</option>
+                  <option value="double">Double Ding</option>
+                  <option value="gentle">Gentle</option>
+                </select>
+                <button
+                  type="button"
+                  onclick="previewOrderNotificationTone()"
+                  class="px-3 py-2 rounded-lg theme-accent-bg text-xs font-bold"
+                >
+                  ▶ Preview
+                </button>
+              </div>
+            </div>
+          </section>
 
           <!-- 2. 50+ Curated Themes with Adaptive Text Color -->
           <div class="space-y-3">
@@ -3118,6 +3912,30 @@
       </div>
     </div>
 
+    <!-- PRODUCT DETAILS + CUSTOMER REVIEWS -->
+    <div
+      id="product-detail-modal"
+      class="fixed inset-0 z-[70] hidden bg-black/65 backdrop-blur-sm p-2 sm:p-5 overflow-y-auto"
+      onclick="if (event.target === this) closeModal('product-detail-modal');"
+    >
+      <div
+        class="rd-detail-panel theme-surface border rounded-2xl shadow-2xl w-full max-w-4xl mx-auto my-2 sm:my-6 overflow-hidden"
+      >
+        <div
+          class="flex items-center justify-between px-4 sm:px-6 py-3 theme-accent-bg"
+        >
+          <h2 class="font-extrabold text-lg">Product Details</h2>
+          <button
+            type="button"
+            onclick="closeModal('product-detail-modal')"
+            aria-label="Close"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div id="product-detail-content" class="p-4 sm:p-6"></div>
+      </div>
+    </div>
     <!-- ===================================================================== -->
     <!-- IMAGE LIGHTBOX MODAL                                                  -->
     <!-- ===================================================================== -->
@@ -3268,16 +4086,28 @@
         }
       };
       const setDoc = async (databaseRef, value) => {
-        try { return await set(databaseRef, value); }
-        catch (err) { reportFirebaseIssue("Database write", err); throw err; }
+        try {
+          return await set(databaseRef, value);
+        } catch (err) {
+          reportFirebaseIssue("Database write", err);
+          throw err;
+        }
       };
       const updateDoc = async (databaseRef, value) => {
-        try { return await update(databaseRef, value); }
-        catch (err) { reportFirebaseIssue("Database update", err); throw err; }
+        try {
+          return await update(databaseRef, value);
+        } catch (err) {
+          reportFirebaseIssue("Database update", err);
+          throw err;
+        }
       };
       const deleteDoc = async (databaseRef) => {
-        try { return await remove(databaseRef); }
-        catch (err) { reportFirebaseIssue("Database delete", err); throw err; }
+        try {
+          return await remove(databaseRef);
+        } catch (err) {
+          reportFirebaseIssue("Database delete", err);
+          throw err;
+        }
       };
       const onSnapshot = (databaseRef, next, error) =>
         onValue(
@@ -3291,12 +4121,13 @@
               });
               return;
             }
-            const docs = value && typeof value === "object"
-              ? Object.entries(value).map(([id, data]) => ({
-                  id,
-                  data: () => data || {},
-                }))
-              : [];
+            const docs =
+              value && typeof value === "object"
+                ? Object.entries(value).map(([id, data]) => ({
+                    id,
+                    data: () => data || {},
+                  }))
+                : [];
             next({ docs, empty: docs.length === 0 });
           },
           (err) => {
@@ -3999,6 +4830,9 @@
       let registeredUsers = [];
       let walkinCustomers = [];
       let orders = [];
+      let productReviews = [];
+      let customerTestimonials = [];
+      let activeDetailProductId = null;
       let bills = [];
       let scheduledEntries = [];
       let specialOffers = getStarterSpecialOffers();
@@ -4266,7 +5100,9 @@
             adminEl.style.transition =
               "background-color 0.25s ease, color 0.25s ease";
           } else {
-            THEME_VARIABLES.forEach((name) => adminEl.style.removeProperty(name));
+            THEME_VARIABLES.forEach((name) =>
+              adminEl.style.removeProperty(name),
+            );
             adminEl.style.backgroundColor = "transparent";
             adminEl.style.color = "var(--text-primary)";
           }
@@ -4294,7 +5130,10 @@
       window.selectAdminPanelTheme = function (themeId) {
         const selectedTheme = CURATED_THEMES.find((t) => t.id === themeId);
         if (!selectedTheme) {
-          showToast("Selected theme was not found. Please choose again.", "error");
+          showToast(
+            "Selected theme was not found. Please choose again.",
+            "error",
+          );
           return;
         }
         userPrefs.adminThemeId = selectedTheme.id;
@@ -4420,6 +5259,23 @@
         renderThemeSwatches();
         window.setLanguage(userPrefs.lang);
         updateModeButtonsUI();
+        const adminTools = document.getElementById(
+          "settings-notification-tools",
+        );
+        if (adminTools)
+          adminTools.classList.toggle("hidden", !isAdminAuthenticated);
+        const toneSelect = document.getElementById(
+          "settings-order-tone-select",
+        );
+        if (toneSelect) toneSelect.value = selectedOrderTone || "classic";
+        const installShortcut = document.getElementById(
+          "settings-install-app-btn",
+        );
+        if (installShortcut)
+          installShortcut.classList.toggle(
+            "hidden",
+            !window.deferredInstallPrompt,
+          );
         document
           .getElementById("user-settings-modal")
           .classList.remove("hidden");
@@ -4455,8 +5311,10 @@
             badge: "SPECIAL COLLECTION",
             title: "Festive Fashion, Timeless Elegance",
             subtitle: "Discover beautiful styles for every celebration.",
-            description: "Explore handpicked sarees, ethnic wear and family fashion at Rick Dresses.",
-            image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1400&q=85",
+            description:
+              "Explore handpicked sarees, ethnic wear and family fashion at Rick Dresses.",
+            image:
+              "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1400&q=85",
             buttonText: "Explore Collection",
             buttonLink: "#catalog-section",
             active: true,
@@ -4468,8 +5326,10 @@
             badge: "FAMILY FASHION",
             title: "Style for Every Generation",
             subtitle: "Looks for everyday moments and special days.",
-            description: "Browse menswear, ladies kurtis and kids outfits in one place.",
-            image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=1400&q=85",
+            description:
+              "Browse menswear, ladies kurtis and kids outfits in one place.",
+            image:
+              "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=1400&q=85",
             buttonText: "Shop Now",
             buttonLink: "#catalog-section",
             active: true,
@@ -4481,8 +5341,10 @@
             badge: "RICK DRESSES PICKS",
             title: "Find Your New Favourite Look",
             subtitle: "Traditional charm with a fresh feel.",
-            description: "See the latest additions to our store and choose your favourite.",
-            image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1400&q=85",
+            description:
+              "See the latest additions to our store and choose your favourite.",
+            image:
+              "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1400&q=85",
             buttonText: "View Products",
             buttonLink: "#catalog-section",
             active: true,
@@ -4493,16 +5355,26 @@
       }
 
       function escapeOfferHtml(value) {
-        return String(value ?? "").replace(/[&<>\"']/g, (ch) => ({
-          "&": "&amp;", "<": "&lt;", ">": "&gt;", '\"': "&quot;", "'": "&#39;",
-        }[ch]));
+        return String(value ?? "").replace(
+          /[&<>\"']/g,
+          (ch) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '\"': "&quot;",
+              "'": "&#39;",
+            })[ch],
+        );
       }
 
       function safeOfferImageUrl(value) {
         try {
           const url = new URL(String(value || ""), window.location.href);
           return ["http:", "https:"].includes(url.protocol) ? url.href : "";
-        } catch (e) { return ""; }
+        } catch (e) {
+          return "";
+        }
       }
 
       function safeOfferButtonLink(value) {
@@ -4510,13 +5382,23 @@
         if (raw.startsWith("#") && /^#[a-zA-Z0-9_-]+$/.test(raw)) return raw;
         try {
           const url = new URL(raw, window.location.href);
-          return ["http:", "https:"].includes(url.protocol) ? url.href : "#catalog-section";
-        } catch (e) { return "#catalog-section"; }
+          return ["http:", "https:"].includes(url.protocol)
+            ? url.href
+            : "#catalog-section";
+        } catch (e) {
+          return "#catalog-section";
+        }
       }
 
       function getVisibleSpecialOffers() {
         return (Array.isArray(specialOffers) ? specialOffers : [])
-          .filter((offer) => offer && offer.active !== false && offer.title && safeOfferImageUrl(offer.image))
+          .filter(
+            (offer) =>
+              offer &&
+              offer.active !== false &&
+              offer.title &&
+              safeOfferImageUrl(offer.image),
+          )
           .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
       }
 
@@ -4524,9 +5406,14 @@
         const slides = getVisibleSpecialOffers();
         if (!slides.length) return;
         if (directionOrIndex === -1 || directionOrIndex === 1) {
-          activeSpecialOfferIndex = (activeSpecialOfferIndex + directionOrIndex + slides.length) % slides.length;
+          activeSpecialOfferIndex =
+            (activeSpecialOfferIndex + directionOrIndex + slides.length) %
+            slides.length;
         } else {
-          activeSpecialOfferIndex = Math.max(0, Math.min(slides.length - 1, Number(directionOrIndex) || 0));
+          activeSpecialOfferIndex = Math.max(
+            0,
+            Math.min(slides.length - 1, Number(directionOrIndex) || 0),
+          );
         }
         renderSpecialOffersCarousel();
       };
@@ -4539,7 +5426,10 @@
         const slides = getVisibleSpecialOffers();
         if (!slides.length) {
           section.classList.add("hidden");
-          if (specialOfferTimer) { clearInterval(specialOfferTimer); specialOfferTimer = null; }
+          if (specialOfferTimer) {
+            clearInterval(specialOfferTimer);
+            specialOfferTimer = null;
+          }
           return;
         }
         section.classList.remove("hidden");
@@ -4548,9 +5438,15 @@
         const image = safeOfferImageUrl(offer.image);
         const badge = escapeOfferHtml(offer.badge || "SPECIAL OFFER");
         const title = escapeOfferHtml(offer.title);
-        const subtitle = escapeOfferHtml(offer.subtitle || "Discover something special at Rick Dresses.");
-        const description = escapeOfferHtml(offer.description || "Explore our latest collection.");
-        const buttonText = escapeOfferHtml(offer.buttonText || "Explore Collection");
+        const subtitle = escapeOfferHtml(
+          offer.subtitle || "Discover something special at Rick Dresses.",
+        );
+        const description = escapeOfferHtml(
+          offer.description || "Explore our latest collection.",
+        );
+        const buttonText = escapeOfferHtml(
+          offer.buttonText || "Explore Collection",
+        );
         const buttonLink = safeOfferButtonLink(offer.buttonLink);
         const external = /^https?:\/\//i.test(buttonLink);
         content.innerHTML = `
@@ -4562,7 +5458,7 @@
             <p class="text-base sm:text-lg font-semibold text-amber-100 mt-3">${subtitle}</p>
             <p class="text-sm sm:text-base text-white/80 leading-relaxed mt-3 max-w-xl">${description}</p>
             <div class="mt-6">
-              <a href="${escapeOfferHtml(buttonLink)}" ${external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="inline-flex items-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 px-5 py-3 font-extrabold text-sm shadow-lg transition">
+              <a href="${escapeOfferHtml(buttonLink)}" ${external ? 'target="_blank" rel="noopener noreferrer"' : ""} class="inline-flex items-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 px-5 py-3 font-extrabold text-sm shadow-lg transition">
                 ${buttonText}<span aria-hidden="true">→</span>
               </a>
             </div>
@@ -4571,15 +5467,20 @@
             <img src="${escapeOfferHtml(image)}" alt="${title}" class="absolute inset-0 w-full h-full object-cover" onerror="this.src='https://placehold.co/1200x700/4a0818/fde68a?text=Rick+Dresses+Special+Offer'">
             <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-l from-transparent via-black/5 to-black/25"></div>
           </div>`;
-        dots.innerHTML = slides.map((slide, index) => `
+        dots.innerHTML = slides
+          .map(
+            (slide, index) => `
           <button type="button" onclick="goToSpecialOfferSlide(${index})" aria-label="Go to offer ${index + 1}" aria-current="${index === activeSpecialOfferIndex ? "true" : "false"}" class="h-2.5 rounded-full transition-all ${index === activeSpecialOfferIndex ? "w-8 bg-amber-500" : "w-2.5 bg-stone-300 hover:bg-amber-300"}"></button>
-        `).join("");
+        `,
+          )
+          .join("");
         if (!specialOfferTimer) {
           specialOfferTimer = setInterval(() => {
             if (document.hidden) return;
             const current = getVisibleSpecialOffers();
             if (current.length > 1) {
-              activeSpecialOfferIndex = (activeSpecialOfferIndex + 1) % current.length;
+              activeSpecialOfferIndex =
+                (activeSpecialOfferIndex + 1) % current.length;
               renderSpecialOffersCarousel();
             }
           }, 5000);
@@ -4587,30 +5488,45 @@
       }
 
       function getSpecialOffersDatabaseRef() {
-        return collection(db, "artifacts", appId, "public", "data", "specialOffers");
+        return collection(
+          db,
+          "artifacts",
+          appId,
+          "public",
+          "data",
+          "specialOffers",
+        );
       }
 
       async function persistSpecialOffers() {
-        specialOffers = (Array.isArray(specialOffers) ? specialOffers : []).map((offer, index) => ({
-          ...offer,
-          order: index,
-          updatedAt: Date.now(),
-        }));
+        specialOffers = (Array.isArray(specialOffers) ? specialOffers : []).map(
+          (offer, index) => ({
+            ...offer,
+            order: index,
+            updatedAt: Date.now(),
+          }),
+        );
         saveLocalSnapshot();
         renderSpecialOffersCarousel();
         renderAdminSpecialOffers();
         if (!isFirebaseReady || !db || !firebaseAuthUser) {
           const status = document.getElementById("special-offers-sync-status");
           if (status) status.textContent = "Offline: saved only on this device";
-          showToast("Offer saved locally, but Firebase is offline. Reconnect before publishing.", "error");
+          showToast(
+            "Offer saved locally, but Firebase is offline. Reconnect before publishing.",
+            "error",
+          );
           return false;
         }
         const payload = { __initialized: true };
-        specialOffers.forEach((offer) => { payload[offer.id] = offer; });
+        specialOffers.forEach((offer) => {
+          payload[offer.id] = offer;
+        });
         try {
           await setDoc(getSpecialOffersDatabaseRef(), payload);
           const status = document.getElementById("special-offers-sync-status");
-          if (status) status.textContent = "Saved to Firebase • Live on storefront";
+          if (status)
+            status.textContent = "Saved to Firebase • Live on storefront";
           return true;
         } catch (err) {
           const status = document.getElementById("special-offers-sync-status");
@@ -4624,18 +5540,24 @@
         const list = document.getElementById("admin-special-offers-list");
         const count = document.getElementById("special-offers-count");
         if (!list) return;
-        const sorted = [...(Array.isArray(specialOffers) ? specialOffers : [])]
-          .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
-        if (count) count.textContent = `${sorted.length} slide${sorted.length === 1 ? "" : "s"}`;
+        const sorted = [
+          ...(Array.isArray(specialOffers) ? specialOffers : []),
+        ].sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+        if (count)
+          count.textContent = `${sorted.length} slide${sorted.length === 1 ? "" : "s"}`;
         if (!sorted.length) {
-          list.innerHTML = '<div class="text-center py-12 rounded-xl border theme-muted"><p class="font-bold theme-text-primary">No offer slides yet</p><p class="text-xs theme-text-muted mt-1">Use the form to add your first Special Offer.</p></div>';
+          list.innerHTML =
+            '<div class="text-center py-12 rounded-xl border theme-muted"><p class="font-bold theme-text-primary">No offer slides yet</p><p class="text-xs theme-text-muted mt-1">Use the form to add your first Special Offer.</p></div>';
           return;
         }
-        list.innerHTML = sorted.map((offer, index) => {
-          const image = safeOfferImageUrl(offer.image) || "https://placehold.co/240x160/4a0818/fde68a?text=Offer";
-          const active = offer.active !== false;
-          const id = escapeOfferHtml(offer.id);
-          return `
+        list.innerHTML = sorted
+          .map((offer, index) => {
+            const image =
+              safeOfferImageUrl(offer.image) ||
+              "https://placehold.co/240x160/4a0818/fde68a?text=Offer";
+            const active = offer.active !== false;
+            const id = escapeOfferHtml(offer.id);
+            return `
             <div class="rounded-xl border p-3 theme-surface flex flex-col sm:flex-row gap-3 ${active ? "" : "opacity-70"}">
               <img src="${escapeOfferHtml(image)}" alt="${escapeOfferHtml(offer.title)}" class="w-full sm:w-28 h-28 object-cover rounded-lg bg-stone-100" onerror="this.src='https://placehold.co/240x160/4a0818/fde68a?text=Offer'">
               <div class="flex-1 min-w-0">
@@ -4654,14 +5576,17 @@
                 </div>
               </div>
             </div>`;
-        }).join("");
+          })
+          .join("");
         refreshIcons();
       }
 
       window.previewSpecialOfferImage = function (url) {
         const image = document.getElementById("special-offer-image-preview");
         if (!image) return;
-        image.src = safeOfferImageUrl(url) || "https://placehold.co/900x500/4a0818/fde68a?text=Offer+Image+Preview";
+        image.src =
+          safeOfferImageUrl(url) ||
+          "https://placehold.co/900x500/4a0818/fde68a?text=Offer+Image+Preview";
       };
 
       window.handleSpecialOfferImageSelected = function (input) {
@@ -4674,46 +5599,69 @@
         }
         pendingSpecialOfferImageFile = null;
         if (!file) {
-          if (status) status.textContent = hiddenUrl?.value ? "Using the current saved banner image." : "No image selected yet.";
+          if (status)
+            status.textContent = hiddenUrl?.value
+              ? "Using the current saved banner image."
+              : "No image selected yet.";
           return;
         }
-        const allowedImageTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+        const allowedImageTypes = [
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "image/gif",
+        ];
         if (!file.type || !allowedImageTypes.includes(file.type)) {
           input.value = "";
-          if (status) status.textContent = "Unsupported image type. Please choose JPG, PNG, WEBP or GIF.";
+          if (status)
+            status.textContent =
+              "Unsupported image type. Please choose JPG, PNG, WEBP or GIF.";
           showToast("Please choose a JPG, PNG, WEBP or GIF image.", "error");
           return;
         }
         if (file.size > 10 * 1024 * 1024) {
           input.value = "";
           if (status) status.textContent = "Image is larger than 10 MB.";
-          showToast("Image is too large. Please choose a file under 10 MB.", "error");
+          showToast(
+            "Image is too large. Please choose a file under 10 MB.",
+            "error",
+          );
           return;
         }
         pendingSpecialOfferImageFile = file;
         specialOfferPreviewObjectUrl = URL.createObjectURL(file);
         const preview = document.getElementById("special-offer-image-preview");
         if (preview) preview.src = specialOfferPreviewObjectUrl;
-        if (status) status.textContent = `${file.name} selected • ${(file.size / 1024 / 1024).toFixed(2)} MB • will upload to Firebase when saved.`;
+        if (status)
+          status.textContent = `${file.name} selected • ${(file.size / 1024 / 1024).toFixed(2)} MB • will upload to Firebase when saved.`;
       };
 
       async function uploadSpecialOfferImage(file, offerId) {
         if (!storage || !firebaseAuthUser || !isFirebaseReady) {
-          throw new Error("Firebase Storage is not ready. Please check your connection and try again.");
+          throw new Error(
+            "Firebase Storage is not ready. Please check your connection and try again.",
+          );
         }
-        const safeFileName = String(file.name || "banner-image.jpg").replace(/[^a-zA-Z0-9._-]/g, "_").slice(-90);
+        const safeFileName = String(file.name || "banner-image.jpg")
+          .replace(/[^a-zA-Z0-9._-]/g, "_")
+          .slice(-90);
         const objectPath = `special-offers/${offerId}/${Date.now()}_${safeFileName}`;
         const targetRef = storageReference(storage, objectPath);
         const metadata = {
           contentType: file.type || "image/jpeg",
           cacheControl: "public,max-age=3600",
-          customMetadata: { uploadedBy: firebaseAuthUser.uid, offerId: String(offerId) },
+          customMetadata: {
+            uploadedBy: firebaseAuthUser.uid,
+            offerId: String(offerId),
+          },
         };
         const status = document.getElementById("special-offer-upload-status");
-        if (status) status.textContent = "Uploading banner image to Firebase Storage…";
+        if (status)
+          status.textContent = "Uploading banner image to Firebase Storage…";
         const snapshot = await uploadBytes(targetRef, file, metadata);
         const downloadUrl = await getDownloadURL(snapshot.ref);
-        if (status) status.textContent = "Image uploaded successfully. Saving offer…";
+        if (status)
+          status.textContent = "Image uploaded successfully. Saving offer…";
         return downloadUrl;
       }
 
@@ -4729,52 +5677,87 @@
         if (id) id.value = "";
         const hiddenUrl = document.getElementById("special-offer-image-url");
         if (hiddenUrl) hiddenUrl.value = "";
-        const uploadStatus = document.getElementById("special-offer-upload-status");
+        const uploadStatus = document.getElementById(
+          "special-offer-upload-status",
+        );
         if (uploadStatus) uploadStatus.textContent = "No image selected yet.";
         const heading = document.getElementById("special-offer-form-heading");
         if (heading) heading.textContent = "Add New Offer Slide";
         const save = document.getElementById("special-offer-save-btn");
-        if (save) { save.textContent = "Save Offer Slide"; save.disabled = false; }
+        if (save) {
+          save.textContent = "Save Offer Slide";
+          save.disabled = false;
+        }
         const preview = document.getElementById("special-offer-image-preview");
-        if (preview) preview.src = "https://placehold.co/900x500/4a0818/fde68a?text=Offer+Image+Preview";
+        if (preview)
+          preview.src =
+            "https://placehold.co/900x500/4a0818/fde68a?text=Offer+Image+Preview";
         const active = document.getElementById("special-offer-active");
         if (active) active.checked = true;
       };
 
       window.handleSaveSpecialOffer = async function (event) {
         event.preventDefault();
-        if (!isAdminAuthenticated) { showToast("Please unlock Admin Panel first.", "error"); return; }
-        const title = document.getElementById("special-offer-title").value.trim();
+        if (!isAdminAuthenticated) {
+          showToast("Please unlock Admin Panel first.", "error");
+          return;
+        }
+        const title = document
+          .getElementById("special-offer-title")
+          .value.trim();
         const hiddenUrl = document.getElementById("special-offer-image-url");
         let image = safeOfferImageUrl(hiddenUrl?.value || "");
         if (!title || (!pendingSpecialOfferImageFile && !image)) {
           showToast("Enter a heading and choose a banner image file.", "error");
           return;
         }
-        const idInput = document.getElementById("special-offer-id").value.trim();
+        const idInput = document
+          .getElementById("special-offer-id")
+          .value.trim();
         const existing = specialOffers.find((offer) => offer.id === idInput);
-        const id = existing ? existing.id : `offer_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const id = existing
+          ? existing.id
+          : `offer_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
         const saveButton = document.getElementById("special-offer-save-btn");
-        if (saveButton) { saveButton.disabled = true; saveButton.textContent = "Uploading & Saving…"; }
+        if (saveButton) {
+          saveButton.disabled = true;
+          saveButton.textContent = "Uploading & Saving…";
+        }
         try {
           if (pendingSpecialOfferImageFile) {
-            image = await uploadSpecialOfferImage(pendingSpecialOfferImageFile, id);
+            image = await uploadSpecialOfferImage(
+              pendingSpecialOfferImageFile,
+              id,
+            );
             if (hiddenUrl) hiddenUrl.value = image;
             pendingSpecialOfferImageFile = null;
-            const imageInput = document.getElementById("special-offer-image-file");
+            const imageInput = document.getElementById(
+              "special-offer-image-file",
+            );
             if (imageInput) imageInput.value = "";
           }
           const record = {
             id,
             title,
             badge: document.getElementById("special-offer-badge").value.trim(),
-            subtitle: document.getElementById("special-offer-subtitle").value.trim(),
-            description: document.getElementById("special-offer-description").value.trim(),
+            subtitle: document
+              .getElementById("special-offer-subtitle")
+              .value.trim(),
+            description: document
+              .getElementById("special-offer-description")
+              .value.trim(),
             image,
-            buttonText: document.getElementById("special-offer-button-text").value.trim() || "Explore Collection",
-            buttonLink: safeOfferButtonLink(document.getElementById("special-offer-button-link").value.trim()),
+            buttonText:
+              document
+                .getElementById("special-offer-button-text")
+                .value.trim() || "Explore Collection",
+            buttonLink: safeOfferButtonLink(
+              document.getElementById("special-offer-button-link").value.trim(),
+            ),
             active: document.getElementById("special-offer-active").checked,
-            order: existing ? Number(existing.order) || 0 : specialOffers.length,
+            order: existing
+              ? Number(existing.order) || 0
+              : specialOffers.length,
             createdAt: existing?.createdAt || Date.now(),
             updatedAt: Date.now(),
           };
@@ -4787,14 +5770,27 @@
             showToast("Special Offer image uploaded and published live!");
           } else if (saveButton) {
             saveButton.disabled = false;
-            saveButton.textContent = existing ? "Update Offer Slide" : "Save Offer Slide";
+            saveButton.textContent = existing
+              ? "Update Offer Slide"
+              : "Save Offer Slide";
           }
         } catch (err) {
           console.error("Special offer image upload failed:", err);
-          if (saveButton) { saveButton.disabled = false; saveButton.textContent = existing ? "Update Offer Slide" : "Save Offer Slide"; }
-          const uploadStatus = document.getElementById("special-offer-upload-status");
-          if (uploadStatus) uploadStatus.textContent = `Upload failed: ${err?.code || err?.message || "Unknown error"}`;
-          showToast(`Banner upload failed: ${err?.message || err}. Enable Firebase Storage and check Storage Rules.`, "error");
+          if (saveButton) {
+            saveButton.disabled = false;
+            saveButton.textContent = existing
+              ? "Update Offer Slide"
+              : "Save Offer Slide";
+          }
+          const uploadStatus = document.getElementById(
+            "special-offer-upload-status",
+          );
+          if (uploadStatus)
+            uploadStatus.textContent = `Upload failed: ${err?.code || err?.message || "Unknown error"}`;
+          showToast(
+            `Banner upload failed: ${err?.message || err}. Enable Firebase Storage and check Storage Rules.`,
+            "error",
+          );
         }
       };
 
@@ -4802,23 +5798,41 @@
         if (!isAdminAuthenticated) return;
         const offer = specialOffers.find((item) => item.id === id);
         if (!offer) return;
-        if (specialOfferPreviewObjectUrl) { URL.revokeObjectURL(specialOfferPreviewObjectUrl); specialOfferPreviewObjectUrl = null; }
+        if (specialOfferPreviewObjectUrl) {
+          URL.revokeObjectURL(specialOfferPreviewObjectUrl);
+          specialOfferPreviewObjectUrl = null;
+        }
         pendingSpecialOfferImageFile = null;
         document.getElementById("special-offer-image-file").value = "";
         document.getElementById("special-offer-id").value = offer.id;
-        document.getElementById("special-offer-title").value = offer.title || "";
-        document.getElementById("special-offer-badge").value = offer.badge || "";
-        document.getElementById("special-offer-subtitle").value = offer.subtitle || "";
-        document.getElementById("special-offer-description").value = offer.description || "";
-        document.getElementById("special-offer-image-url").value = offer.image || "";
-        document.getElementById("special-offer-upload-status").textContent = offer.image ? "Current banner image is saved. Choose a new file to replace it." : "No saved image. Please select a banner file.";
-        document.getElementById("special-offer-button-text").value = offer.buttonText || "Explore Collection";
-        document.getElementById("special-offer-button-link").value = offer.buttonLink || "#catalog-section";
-        document.getElementById("special-offer-active").checked = offer.active !== false;
+        document.getElementById("special-offer-title").value =
+          offer.title || "";
+        document.getElementById("special-offer-badge").value =
+          offer.badge || "";
+        document.getElementById("special-offer-subtitle").value =
+          offer.subtitle || "";
+        document.getElementById("special-offer-description").value =
+          offer.description || "";
+        document.getElementById("special-offer-image-url").value =
+          offer.image || "";
+        document.getElementById("special-offer-upload-status").textContent =
+          offer.image
+            ? "Current banner image is saved. Choose a new file to replace it."
+            : "No saved image. Please select a banner file.";
+        document.getElementById("special-offer-button-text").value =
+          offer.buttonText || "Explore Collection";
+        document.getElementById("special-offer-button-link").value =
+          offer.buttonLink || "#catalog-section";
+        document.getElementById("special-offer-active").checked =
+          offer.active !== false;
         previewSpecialOfferImage(offer.image || "");
-        document.getElementById("special-offer-form-heading").textContent = "Edit Offer Slide";
-        document.getElementById("special-offer-save-btn").textContent = "Update Offer Slide";
-        document.getElementById("special-offer-form").scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("special-offer-form-heading").textContent =
+          "Edit Offer Slide";
+        document.getElementById("special-offer-save-btn").textContent =
+          "Update Offer Slide";
+        document
+          .getElementById("special-offer-form")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
       };
 
       window.toggleSpecialOffer = async function (id) {
@@ -4827,12 +5841,20 @@
         if (!offer) return;
         offer.active = offer.active === false;
         const saved = await persistSpecialOffers();
-        if (saved) showToast(offer.active ? "Offer is now live on the storefront." : "Offer hidden from the storefront.", "info");
+        if (saved)
+          showToast(
+            offer.active
+              ? "Offer is now live on the storefront."
+              : "Offer hidden from the storefront.",
+            "info",
+          );
       };
 
       window.moveSpecialOffer = async function (id, direction) {
         if (!isAdminAuthenticated) return;
-        const sorted = [...specialOffers].sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+        const sorted = [...specialOffers].sort(
+          (a, b) => (Number(a.order) || 0) - (Number(b.order) || 0),
+        );
         const index = sorted.findIndex((offer) => offer.id === id);
         const next = index + Number(direction);
         if (index < 0 || next < 0 || next >= sorted.length) return;
@@ -4844,11 +5866,13 @@
       window.deleteSpecialOffer = async function (id) {
         if (!isAdminAuthenticated) return;
         const offer = specialOffers.find((item) => item.id === id);
-        if (!offer || !confirm(`Delete the offer slide "${offer.title}"?`)) return;
+        if (!offer || !confirm(`Delete the offer slide "${offer.title}"?`))
+          return;
         specialOffers = specialOffers.filter((item) => item.id !== id);
         const saved = await persistSpecialOffers();
         if (saved) {
-          if (document.getElementById("special-offer-id")?.value === id) resetSpecialOfferForm();
+          if (document.getElementById("special-offer-id")?.value === id)
+            resetSpecialOfferForm();
           showToast("Offer slide deleted.", "info");
         }
       };
@@ -4888,7 +5912,8 @@
           if (Array.isArray(data.bills)) bills = data.bills;
           if (Array.isArray(data.scheduledEntries))
             scheduledEntries = data.scheduledEntries;
-          if (Array.isArray(data.specialOffers)) specialOffers = data.specialOffers;
+          if (Array.isArray(data.specialOffers))
+            specialOffers = data.specialOffers;
           if (data.shopSettings)
             shopSettings = { ...shopSettings, ...data.shopSettings };
           return true;
@@ -4900,8 +5925,12 @@
       function updateFirebaseStatusBadges(connected, labelText) {
         const badges = document.querySelectorAll('[id="db-status-badge"]');
         const panelPill = document.getElementById("firebase-conn-status-pill");
-        const label = labelText || (connected ? "Firebase Live Sync" : "Offline Cache Active");
-        badges.forEach((badge) => { badge.textContent = label; });
+        const label =
+          labelText ||
+          (connected ? "Firebase Live Sync" : "Offline Cache Active");
+        badges.forEach((badge) => {
+          badge.textContent = label;
+        });
         if (panelPill) {
           panelPill.textContent = label;
           panelPill.className = connected
@@ -4912,22 +5941,38 @@
 
       function reportFirebaseIssue(area, err) {
         const code = err && err.code ? String(err.code) : "unknown-error";
-        const message = err && err.message ? String(err.message) : String(err || "Unknown Firebase error");
-        firebaseLastError = { area, code, message, time: new Date().toISOString() };
+        const message =
+          err && err.message
+            ? String(err.message)
+            : String(err || "Unknown Firebase error");
+        firebaseLastError = {
+          area,
+          code,
+          message,
+          time: new Date().toISOString(),
+        };
         isFirebaseReady = false;
-        const friendly = code === "PERMISSION_DENIED" || code === "database/permission-denied"
-          ? "Firebase Permission Denied"
-          : code.startsWith("auth/")
-            ? "Firebase Authentication Failed"
-            : `Firebase Error: ${code}`;
+        const friendly =
+          code === "PERMISSION_DENIED" || code === "database/permission-denied"
+            ? "Firebase Permission Denied"
+            : code.startsWith("auth/")
+              ? "Firebase Authentication Failed"
+              : `Firebase Error: ${code}`;
         updateFirebaseStatusBadges(false, friendly);
         const detail = document.getElementById("firebase-debug-message");
-        if (detail) detail.textContent = `${area}: ${code} — ${message}. Data path: /artifacts/rick-dresses-store/public/data`;
+        if (detail)
+          detail.textContent = `${area}: ${code} — ${message}. Data path: /artifacts/rick-dresses-store/public/data`;
         console.error(`[Rick Dresses Firebase] ${area}`, err);
         window.rickDressesFirebaseDiagnostic = firebaseLastError;
-        if (!firebaseErrorToastShown && typeof window.showToast === "function") {
+        if (
+          !firebaseErrorToastShown &&
+          typeof window.showToast === "function"
+        ) {
           firebaseErrorToastShown = true;
-          window.showToast(`${friendly}. Admin panel-এর Firebase status দেখুন।`, "error");
+          window.showToast(
+            `${friendly}. Admin panel-এর Firebase status দেখুন।`,
+            "error",
+          );
         }
       }
 
@@ -4961,14 +6006,19 @@
       window.toggleOrderNotificationSound = async function () {
         orderSoundEnabled = !orderSoundEnabled;
         try {
-          localStorage.setItem("rick_dresses_order_sound", orderSoundEnabled ? "1" : "0");
+          localStorage.setItem(
+            "rick_dresses_order_sound",
+            orderSoundEnabled ? "1" : "0",
+          );
         } catch (e) {}
         const button = document.getElementById("order-sound-toggle");
         if (orderSoundEnabled) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
           if (AudioContextClass) {
             orderAudioContext = orderAudioContext || new AudioContextClass();
-            if (orderAudioContext.state === "suspended") await orderAudioContext.resume();
+            if (orderAudioContext.state === "suspended")
+              await orderAudioContext.resume();
             playOrderNotificationTone();
           }
         }
@@ -4980,32 +6030,79 @@
         }
       };
 
-      function playOrderNotificationTone() {
-        if (!orderSoundEnabled || !orderAudioContext) return;
+      const ORDER_TONES = {
+        classic: [880, 1175],
+        bell: [1318, 1760, 2093],
+        chime: [659, 784, 988],
+        alert: [1046, 1046, 1568],
+        digital: [740, 1109, 1480],
+        marimba: [523, 659, 784],
+        double: [988, 0, 988],
+        gentle: [587, 740],
+      };
+      let selectedOrderTone = "classic";
+      window.selectOrderNotificationTone = function (tone) {
+        selectedOrderTone = ORDER_TONES[tone] ? tone : "classic";
+        const settingsTone = document.getElementById(
+          "settings-order-tone-select",
+        );
+        if (settingsTone && settingsTone.value !== selectedOrderTone)
+          settingsTone.value = selectedOrderTone;
         try {
-          const ctx = orderAudioContext;
-          const now = ctx.currentTime;
-          [880, 1175].forEach((frequency, index) => {
-            const oscillator = ctx.createOscillator();
-            const gain = ctx.createGain();
-            oscillator.type = "sine";
-            oscillator.frequency.value = frequency;
-            gain.gain.setValueAtTime(0.0001, now + index * 0.16);
-            gain.gain.exponentialRampToValueAtTime(0.18, now + index * 0.16 + 0.025);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.16 + 0.22);
-            oscillator.connect(gain);
+          localStorage.setItem("rick_dresses_order_tone", selectedOrderTone);
+        } catch (e) {}
+      };
+      function playOrderNotificationTone(forcePreview = false) {
+        if (!orderSoundEnabled && !forcePreview) return;
+        try {
+          const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          orderAudioContext = orderAudioContext || new AudioContextClass();
+          if (orderAudioContext.state === "suspended")
+            orderAudioContext.resume();
+          const ctx = orderAudioContext,
+            now = ctx.currentTime,
+            notes = ORDER_TONES[selectedOrderTone] || ORDER_TONES.classic;
+          notes.forEach((frequency, index) => {
+            if (!frequency) return;
+            const osc = ctx.createOscillator(),
+              gain = ctx.createGain(),
+              at = now + index * (selectedOrderTone === "alert" ? 0.12 : 0.19);
+            osc.type = selectedOrderTone === "digital" ? "square" : "sine";
+            osc.frequency.value = frequency;
+            gain.gain.setValueAtTime(0.0001, at);
+            gain.gain.exponentialRampToValueAtTime(0.16, at + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.25);
+            osc.connect(gain);
             gain.connect(ctx.destination);
-            oscillator.start(now + index * 0.16);
-            oscillator.stop(now + index * 0.16 + 0.24);
+            osc.start(at);
+            osc.stop(at + 0.27);
           });
         } catch (e) {
           console.warn("Notification tone unavailable:", e);
         }
       }
-
+      window.previewOrderNotificationTone = function () {
+        playOrderNotificationTone(true);
+      };
       try {
-        orderSoundEnabled = localStorage.getItem("rick_dresses_order_sound") === "1";
+        orderSoundEnabled =
+          localStorage.getItem("rick_dresses_order_sound") === "1";
+        selectedOrderTone =
+          localStorage.getItem("rick_dresses_order_tone") || "classic";
       } catch (e) {}
+      window.addEventListener("DOMContentLoaded", () => {
+        const tone = document.getElementById("order-tone-select");
+        if (tone) tone.value = selectedOrderTone;
+        const btn = document.getElementById("order-sound-toggle");
+        if (btn) {
+          btn.textContent = orderSoundEnabled
+            ? "🔔 New-order sound is ON"
+            : "🔕 Enable new-order sound";
+          btn.setAttribute("aria-pressed", String(orderSoundEnabled));
+        }
+      });
 
       function compressImageFile(
         file,
@@ -5056,7 +6153,10 @@
           db = getDatabase(app);
           storage = getStorage(app);
 
-          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          if (
+            typeof __initial_auth_token !== "undefined" &&
+            __initial_auth_token
+          ) {
             await signInWithCustomToken(auth, __initial_auth_token);
           } else {
             // Enable Authentication > Sign-in method > Anonymous in Firebase Console.
@@ -5064,12 +6164,19 @@
           }
 
           firebaseAuthUser = auth.currentUser;
-          if (!firebaseAuthUser) throw new Error("Firebase sign-in completed but no authenticated user was returned.");
+          if (!firebaseAuthUser)
+            throw new Error(
+              "Firebase sign-in completed but no authenticated user was returned.",
+            );
           isFirebaseReady = true;
           firebaseLastError = null;
-          updateFirebaseStatusBadges(false, "Connecting to Realtime Database...");
+          updateFirebaseStatusBadges(
+            false,
+            "Connecting to Realtime Database...",
+          );
           const detail = document.getElementById("firebase-debug-message");
-          if (detail) detail.textContent = `Signed in (anonymous UID: ${firebaseAuthUser.uid}). Checking database connection... Data path: /artifacts/rick-dresses-store/public/data`;
+          if (detail)
+            detail.textContent = `Signed in (anonymous UID: ${firebaseAuthUser.uid}). Checking database connection... Data path: /artifacts/rick-dresses-store/public/data`;
           onValue(
             ref(db, ".info/connected"),
             (connectionSnap) => {
@@ -5077,10 +6184,15 @@
               if (!firebaseLastError) {
                 updateFirebaseStatusBadges(
                   connected,
-                  connected ? "Realtime Database Connected" : "Database Offline",
+                  connected
+                    ? "Realtime Database Connected"
+                    : "Database Offline",
                 );
-                const statusDetail = document.getElementById("firebase-debug-message");
-                if (statusDetail && connected) statusDetail.textContent = `Connected. Signed-in UID: ${firebaseAuthUser.uid}. Data path: /artifacts/rick-dresses-store/public/data`;
+                const statusDetail = document.getElementById(
+                  "firebase-debug-message",
+                );
+                if (statusDetail && connected)
+                  statusDetail.textContent = `Connected. Signed-in UID: ${firebaseAuthUser.uid}. Data path: /artifacts/rick-dresses-store/public/data`;
               }
             },
             (err) => reportFirebaseIssue("Connection monitor", err),
@@ -5199,6 +6311,14 @@
             "public",
             "data",
             "orders",
+          );
+          const productReviewsCol = collection(
+            db,
+            "artifacts",
+            appId,
+            "public",
+            "data",
+            "productReviews",
           );
           const billsCol = collection(
             db,
@@ -5323,10 +6443,17 @@
           onSnapshot(
             ordersCol,
             (snapshot) => {
-              const incomingOrders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-              const currentIds = new Set(incomingOrders.map((order) => order.id));
+              const incomingOrders = snapshot.docs.map((d) => ({
+                id: d.id,
+                ...d.data(),
+              }));
+              const currentIds = new Set(
+                incomingOrders.map((order) => order.id),
+              );
               if (knownOrderIds !== null) {
-                const hasNewOrder = incomingOrders.some((order) => !knownOrderIds.has(order.id));
+                const hasNewOrder = incomingOrders.some(
+                  (order) => !knownOrderIds.has(order.id),
+                );
                 if (hasNewOrder) {
                   if (isAdminAuthenticated) {
                     playOrderNotificationTone();
@@ -5341,6 +6468,56 @@
               refreshAllUI();
             },
             (err) => reportFirebaseIssue("Orders read", err),
+          );
+
+          onSnapshot(
+            productReviewsCol,
+            (snapshot) => {
+              productReviews = snapshot.docs.map((d) => ({
+                id: d.id,
+                ...d.data(),
+              }));
+              if (activeDetailProductId)
+                renderProductDetail(activeDetailProductId);
+              try {
+                localStorage.setItem(
+                  "rick_dresses_product_reviews",
+                  JSON.stringify(productReviews),
+                );
+              } catch (e) {}
+            },
+            (err) => console.warn("Product reviews listener:", err),
+          );
+          const testimonialsCol = collection(
+            db,
+            "artifacts",
+            appId,
+            "public",
+            "data",
+            "customerTestimonials",
+          );
+          onSnapshot(
+            testimonialsCol,
+            (snapshot) => {
+              customerTestimonials = snapshot.docs
+                .map((d) => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              try {
+                localStorage.setItem(
+                  "rick_dresses_testimonials",
+                  JSON.stringify(customerTestimonials),
+                );
+              } catch (e) {}
+              renderCustomerTestimonials();
+              if (
+                isAdminAuthenticated &&
+                !document
+                  .getElementById("admin-tab-reviews")
+                  ?.classList.contains("hidden")
+              )
+                renderAdminReviews();
+            },
+            (err) => console.warn("Testimonials listener:", err),
           );
 
           onSnapshot(
@@ -5370,37 +6547,56 @@
           onSnapshot(
             specialOffersCol,
             async (snapshot) => {
-              const hasInitializedMarker = snapshot.docs.some((item) => item.id === "__initialized");
+              const hasInitializedMarker = snapshot.docs.some(
+                (item) => item.id === "__initialized",
+              );
               const incoming = snapshot.docs
-                .filter((item) => item.id !== "__initialized" && item.data() && typeof item.data() === "object")
+                .filter(
+                  (item) =>
+                    item.id !== "__initialized" &&
+                    item.data() &&
+                    typeof item.data() === "object",
+                )
                 .map((item) => ({ id: item.id, ...item.data() }));
               if (!hasInitializedMarker && !seededSpecialOffers) {
                 seededSpecialOffers = true;
                 specialOffers = getStarterSpecialOffers();
                 const seedPayload = { __initialized: true };
-                specialOffers.forEach((offer) => { seedPayload[offer.id] = offer; });
+                specialOffers.forEach((offer) => {
+                  seedPayload[offer.id] = offer;
+                });
                 saveLocalSnapshot();
                 renderSpecialOffersCarousel();
                 renderAdminSpecialOffers();
                 try {
                   await setDoc(specialOffersCol, seedPayload);
-                  const status = document.getElementById("special-offers-sync-status");
-                  if (status) status.textContent = "Starter slides published to Firebase";
+                  const status = document.getElementById(
+                    "special-offers-sync-status",
+                  );
+                  if (status)
+                    status.textContent = "Starter slides published to Firebase";
                 } catch (err) {
                   reportFirebaseIssue("Special offers initial setup", err);
                 }
                 return;
               }
               seededSpecialOffers = true;
-              specialOffers = incoming.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+              specialOffers = incoming.sort(
+                (a, b) => (Number(a.order) || 0) - (Number(b.order) || 0),
+              );
               saveLocalSnapshot();
               renderSpecialOffersCarousel();
               renderAdminSpecialOffers();
-              const status = document.getElementById("special-offers-sync-status");
-              if (status && isFirebaseReady) status.textContent = "Connected • Changes sync live";
+              const status = document.getElementById(
+                "special-offers-sync-status",
+              );
+              if (status && isFirebaseReady)
+                status.textContent = "Connected • Changes sync live";
             },
             (err) => {
-              const status = document.getElementById("special-offers-sync-status");
+              const status = document.getElementById(
+                "special-offers-sync-status",
+              );
               if (status) status.textContent = "Firebase read failed";
               reportFirebaseIssue("Special offers read", err);
             },
@@ -5912,6 +7108,7 @@
           pendingSignupAvatarBase64 = "";
           e.target.reset();
           updateCustomerHeaderUI();
+          if (activeDetailProductId) renderProductDetail(activeDetailProductId);
           prefillCheckoutWithUser();
           openUserAuthOrProfile();
           showToast(`Welcome, ${name}!`);
@@ -5976,6 +7173,7 @@
           loggedInCustomer.phone || "";
         document.getElementById("order-cust-address").value =
           loggedInCustomer.address || "";
+        if (activeDetailProductId) renderProductDetail(activeDetailProductId);
       }
 
       function populateLoggedInProfile() {
@@ -6434,6 +7632,15 @@
 
       window.submitCustomerOrder = async function (e) {
         e.preventDefault();
+        if (!loggedInCustomer || !loggedInCustomer.id) {
+          showToast(
+            "Order করতে হলে আগে Login / Register করতে হবে। Guest checkout বন্ধ।",
+            "error",
+          );
+          toggleCartDrawer(false);
+          openUserAuthOrProfile();
+          return;
+        }
         if (cart.length === 0) return;
 
         const customerName = document
@@ -6464,10 +7671,18 @@
 
         const orderData = {
           orderNumber: "ORD-" + Math.floor(100000 + Math.random() * 900000),
-          userId: loggedInCustomer ? loggedInCustomer.id : null,
-          customerName,
-          customerPhone,
-          customerAddress,
+          userId: loggedInCustomer.id,
+          customerName: loggedInCustomer.name || customerName,
+          customerPhone: loggedInCustomer.phone || customerPhone,
+          customerAddress: loggedInCustomer.address || customerAddress,
+          createdAt: Date.now(),
+          createdAtISO: new Date().toISOString(),
+          createdAtLocal: new Date().toLocaleString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            dateStyle: "full",
+            timeStyle: "long",
+          }),
+          timeZone: "Asia/Kolkata",
           items: cart.map((c) => ({
             id: c.id,
             name: c.name,
@@ -6486,7 +7701,6 @@
               ? "COD Pending"
               : "Paid (Pending Verification)",
           status: "Pending",
-          createdAt: Date.now(),
         };
 
         try {
@@ -6555,8 +7769,8 @@
             const imgUrl = p.image || getFallbackImage(p.category);
             const pricing = getProductPricing(p);
             return `
-                    <div class="rounded-2xl border overflow-hidden shadow-xs card-hover flex flex-col theme-surface">
-                        <div class="relative h-60 overflow-hidden theme-muted">
+                    <div class="rounded-2xl border overflow-hidden shadow-xs card-hover flex flex-col theme-surface product-open-card" role="button" tabindex="0" aria-label="View ${p.name} details" onclick="openProductDetails('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetails('${p.id}')}">
+                        <div class="relative h-60 product-card-image overflow-hidden theme-muted">
                             <img src="${imgUrl}" onerror="this.src='${getFallbackImage(p.category)}'" alt="${p.name}" class="w-full h-full object-cover">
                             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold theme-accent-bg">
                                 ${p.category}
@@ -6565,7 +7779,7 @@
                                 ${inStock ? `In Stock (${p.stock})` : "Out of Stock"}
                             </span>
                         </div>
-                        <div class="p-4 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="p-4 product-card-body flex-1 flex flex-col justify-between space-y-4">
                             <div class="space-y-1.5">
                                 <h3 class="font-bold theme-text-primary text-base line-clamp-1">${p.name}</h3>
                                 <div class="flex items-center flex-wrap gap-2">
@@ -6575,7 +7789,7 @@
                                 </div>
                                 ${p.description ? `<p class="text-xs theme-text-secondary line-clamp-2 pt-1 border-t border-stone-200/50">${p.description}</p>` : ""}
                             </div>
-                            <div class="flex gap-2">
+                            <div class="flex gap-2 product-card-actions" onclick="event.stopPropagation()">
                                 <button onclick="addToCart('${p.id}')" ${!inStock ? "disabled" : ""} class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${inStock ? "theme-accent-bg hover:opacity-95" : "bg-stone-300 text-stone-500 cursor-not-allowed"}">
                                     Add to Bag
                                 </button>
@@ -6588,6 +7802,448 @@
                 `;
           })
           .join("");
+      };
+
+      function escapeProductText(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (ch) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[ch],
+        );
+      }
+      try {
+        const cached = JSON.parse(
+          localStorage.getItem("rick_dresses_product_reviews") || "[]",
+        );
+        if (Array.isArray(cached)) productReviews = cached;
+      } catch (e) {}
+      try {
+        const cachedTestimonials = JSON.parse(
+          localStorage.getItem("rick_dresses_testimonials") || "[]",
+        );
+        if (Array.isArray(cachedTestimonials))
+          customerTestimonials = cachedTestimonials;
+      } catch (e) {}
+
+      // Customer testimonials and admin review moderation
+      function rdEsc(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (ch) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[ch],
+        );
+      }
+      function renderCustomerTestimonials() {
+        const box = document.getElementById("customer-testimonials-grid");
+        if (!box) return;
+        const items = customerTestimonials.slice(0, 9);
+        box.innerHTML = items.length
+          ? items
+              .map(
+                (t) => `
+          <article class="rounded-xl border theme-muted p-4">
+            <div class="text-amber-500 tracking-widest">${"★".repeat(Math.max(1, Math.min(5, Number(t.rating) || 5)))}<span class="theme-text-muted">${"☆".repeat(5 - Math.max(1, Math.min(5, Number(t.rating) || 5)))}</span></div>
+            <p class="text-sm leading-relaxed mt-2">“${rdEsc(t.comment)}”</p>
+            <div class="flex items-center justify-between gap-2 mt-4">
+              <div><p class="font-bold text-sm">${rdEsc(t.customerName)}</p><p class="text-[11px] theme-text-muted">${rdEsc(t.source || "Rick Dresses Customer")}</p></div>
+              ${t.googleUrl ? `<a href="${rdEsc(t.googleUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs underline">Google source</a>` : ""}
+            </div>
+          </article>`,
+              )
+              .join("")
+          : '<p class="sm:col-span-2 lg:col-span-3 text-center theme-text-muted py-6">Customer testimonials will appear here soon.</p>';
+      }
+      function renderAdminReviews() {
+        const reviewBox = document.getElementById("admin-product-reviews-list");
+        const testimonialBox = document.getElementById(
+          "admin-testimonials-list",
+        );
+        const count = document.getElementById("admin-review-count");
+        if (!reviewBox || !testimonialBox) return;
+        if (count) count.textContent = `${productReviews.length} reviews`;
+        reviewBox.innerHTML = productReviews.length
+          ? productReviews
+              .slice()
+              .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+              .map((r) => {
+                const product = products.find((p) => p.id === r.productId);
+                return `<article class="rounded-xl border theme-muted p-3 flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0 flex-1"><div class="font-bold text-sm">${rdEsc(r.customerName || "Customer")} · <span class="text-amber-500">${"★".repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)))}</span></div>
+            <p class="text-xs theme-text-muted">${rdEsc(product?.name || "Product review")} · ${r.createdAt ? new Date(r.createdAt).toLocaleString("en-IN") : ""}</p><p class="text-sm mt-1">${rdEsc(r.comment)}</p></div>
+            <button onclick="adminDeleteProductReview('${rdEsc(r.id)}')" class="px-3 py-2 rounded-lg bg-rose-600 text-white text-xs font-bold">Delete</button></article>`;
+              })
+              .join("")
+          : '<p class="text-sm theme-text-muted py-4">No product reviews yet.</p>';
+        testimonialBox.innerHTML = customerTestimonials.length
+          ? customerTestimonials
+              .map(
+                (t) =>
+                  `<article class="rounded-xl border theme-muted p-3 flex flex-wrap justify-between gap-3"><div class="flex-1 min-w-0"><b>${rdEsc(t.customerName)}</b> · <span class="text-amber-500">${"★".repeat(Math.max(1, Math.min(5, Number(t.rating) || 5)))}</span><p class="text-xs theme-text-muted">${rdEsc(t.source || "Rick Dresses Customer")}</p><p class="text-sm mt-1">${rdEsc(t.comment)}</p>${t.googleUrl ? `<a class="text-xs underline" href="${rdEsc(t.googleUrl)}" target="_blank" rel="noopener">Google link</a>` : ""}</div><button onclick="adminDeleteTestimonial('${rdEsc(t.id)}')" class="px-3 py-2 rounded-lg bg-rose-600 text-white text-xs font-bold">Delete</button></article>`,
+              )
+              .join("")
+          : '<p class="text-sm theme-text-muted">No testimonials published yet.</p>';
+      }
+      window.adminAddTestimonial = async function (event) {
+        event.preventDefault();
+        if (!isAdminAuthenticated) {
+          showToast("Admin access required.", "error");
+          return;
+        }
+        const customerName = document
+          .getElementById("testimonial-customer-name")
+          .value.trim();
+        const comment = document
+          .getElementById("testimonial-comment")
+          .value.trim();
+        const googleUrl = document
+          .getElementById("testimonial-google-url")
+          .value.trim();
+        if (!customerName || !comment) return;
+        const item = {
+          customerName,
+          comment,
+          rating: Number(
+            document.getElementById("testimonial-rating").value || 5,
+          ),
+          source: document.getElementById("testimonial-source").value,
+          googleUrl,
+          createdAt: Date.now(),
+          addedBy: "admin",
+        };
+        try {
+          if (isFirebaseReady && db)
+            await addDoc(
+              collection(
+                db,
+                "artifacts",
+                appId,
+                "public",
+                "data",
+                "customerTestimonials",
+              ),
+              item,
+            );
+          else {
+            customerTestimonials.unshift({
+              id: "testimonial_" + Date.now(),
+              ...item,
+            });
+            localStorage.setItem(
+              "rick_dresses_testimonials",
+              JSON.stringify(customerTestimonials),
+            );
+            renderCustomerTestimonials();
+            renderAdminReviews();
+          }
+          event.target.reset();
+          showToast("Testimonial published on the store.");
+        } catch (err) {
+          showToast(
+            "Could not publish testimonial. Check Firebase rules.",
+            "error",
+          );
+        }
+      };
+      window.adminDeleteProductReview = async function (id) {
+        if (!isAdminAuthenticated || !confirm("Delete this customer review?"))
+          return;
+        try {
+          if (isFirebaseReady && db && !String(id).startsWith("review_"))
+            await deleteDoc(
+              doc(
+                db,
+                "artifacts",
+                appId,
+                "public",
+                "data",
+                "productReviews",
+                id,
+              ),
+            );
+          productReviews = productReviews.filter((r) => r.id !== id);
+          localStorage.setItem(
+            "rick_dresses_product_reviews",
+            JSON.stringify(productReviews),
+          );
+          renderAdminReviews();
+          if (activeDetailProductId) renderProductDetail(activeDetailProductId);
+          showToast("Review deleted.");
+        } catch (err) {
+          showToast("Could not delete review. Check Firebase rules.", "error");
+        }
+      };
+      window.adminDeleteTestimonial = async function (id) {
+        if (!isAdminAuthenticated || !confirm("Delete this testimonial?"))
+          return;
+        try {
+          if (isFirebaseReady && db && !String(id).startsWith("testimonial_"))
+            await deleteDoc(
+              doc(
+                db,
+                "artifacts",
+                appId,
+                "public",
+                "data",
+                "customerTestimonials",
+                id,
+              ),
+            );
+          customerTestimonials = customerTestimonials.filter(
+            (t) => t.id !== id,
+          );
+          localStorage.setItem(
+            "rick_dresses_testimonials",
+            JSON.stringify(customerTestimonials),
+          );
+          renderCustomerTestimonials();
+          renderAdminReviews();
+          showToast("Testimonial deleted.");
+        } catch (err) {
+          showToast(
+            "Could not delete testimonial. Check Firebase rules.",
+            "error",
+          );
+        }
+      };
+
+      // RD-AI Assistant: fixed, multilingual store-help knowledge base (not a live AI connection)
+      let rdAiLanguage = "bn";
+      const rdAiFaq = {
+        bn: [
+          [
+            "কীভাবে অর্ডার করব?",
+            "পছন্দের product খুলে Add to Cart বা Buy Now চাপুন। তারপর Register/Login করে নাম, ফোন, ঠিকানা দিয়ে checkout সম্পূর্ণ করুন। Guest order নেওয়া হয় না।",
+          ],
+          [
+            "পণ্য আসতে কত দিন লাগবে?",
+            "Delivery time আপনার PIN code ও courier service-এর উপর নির্ভর করে। অর্ডার করার আগে বা পরে owner-কে ফোন করে আপনার এলাকার আনুমানিক সময় জেনে নিন।",
+          ],
+          [
+            "কীভাবে payment করব?",
+            "Checkout-এ Online/UPI QR অথবা Cash on Delivery option থাকলে সেটি বেছে নিন। Online payment করলে payment সম্পূর্ণ করে প্রয়োজনীয় transaction details দিন।",
+          ],
+          [
+            "Owner-এর সঙ্গে যোগাযোগ করব কীভাবে?",
+            "Rick Dresses owner-এর সঙ্গে 9734033538 নম্বরে ফোনে যোগাযোগ করুন।",
+          ],
+          [
+            "অর্ডার বা payment সমস্যা হলে?",
+            "Order details ও payment reference সঙ্গে রেখে 9734033538 নম্বরে যোগাযোগ করুন।",
+          ],
+        ],
+        en: [
+          [
+            "How do I place an order?",
+            "Open a product, choose Add to Cart or Buy Now, then Register/Login and complete checkout with your contact and delivery address. Guest orders are not accepted.",
+          ],
+          [
+            "How long will delivery take?",
+            "Delivery time depends on your PIN code and courier service. Call the owner to confirm the estimate for your area.",
+          ],
+          [
+            "How can I pay?",
+            "At checkout, choose the available UPI/QR online payment or Cash on Delivery option. For online payment, complete payment and enter the requested transaction details.",
+          ],
+          [
+            "How do I contact the owner?",
+            "Call Rick Dresses owner at 9734033538.",
+          ],
+          [
+            "What if my order or payment has an issue?",
+            "Keep your order details and payment reference ready, then call 9734033538.",
+          ],
+        ],
+        hi: [
+          [
+            "ऑर्डर कैसे करें?",
+            "प्रोडक्ट खोलें और Add to Cart या Buy Now दबाएँ। फिर Register/Login करके अपना फोन और डिलीवरी पता भरें। Guest order स्वीकार नहीं किए जाते।",
+          ],
+          [
+            "डिलीवरी में कितने दिन लगेंगे?",
+            "समय आपके PIN code और courier service पर निर्भर करता है। अपने क्षेत्र का अनुमान जानने के लिए owner को फोन करें।",
+          ],
+          [
+            "भुगतान कैसे करें?",
+            "Checkout में उपलब्ध UPI/QR online payment या Cash on Delivery चुनें। Online payment के बाद माँगी गई transaction जानकारी भरें।",
+          ],
+          [
+            "Owner से संपर्क कैसे करें?",
+            "Rick Dresses owner को 9734033538 पर कॉल करें।",
+          ],
+          [
+            "ऑर्डर या payment में समस्या हो तो?",
+            "Order details और payment reference साथ रखकर 9734033538 पर कॉल करें।",
+          ],
+        ],
+      };
+      window.setRDAILanguage = function (lang) {
+        rdAiLanguage = rdAiFaq[lang] ? lang : "bn";
+        renderRDAssistant();
+      };
+      window.toggleRDAssistant = function (force) {
+        const panel = document.getElementById("rd-ai-panel");
+        if (!panel) return;
+        const open =
+          typeof force === "boolean"
+            ? force
+            : panel.classList.contains("hidden");
+        panel.classList.toggle("hidden", !open);
+        if (open) renderRDAssistant();
+      };
+      window.askRDAIQuestion = function (index) {
+        const item = rdAiFaq[rdAiLanguage][index];
+        if (!item) return;
+        const messages = document.getElementById("rd-ai-messages");
+        messages.innerHTML += `<div class="ml-5 rounded-xl p-2 theme-muted font-semibold">${rdEsc(item[0])}</div><div class="mr-4 rounded-xl p-3 border theme-surface">${rdEsc(item[1])}</div>`;
+        messages.scrollTop = messages.scrollHeight;
+      };
+      function renderRDAssistant() {
+        const q = document.getElementById("rd-ai-questions"),
+          m = document.getElementById("rd-ai-messages");
+        if (!q || !m) return;
+        const welcome = {
+          bn: "নমস্কার! আমি RD-AI Assistant ✨। Rick Dresses-এর অর্ডার, পেমেন্ট ও ডেলিভারি সম্পর্কে সাহায্য করতে পারি।",
+          en: "Hello! I’m RD-AI Assistant ✨. Ask me about ordering, payment and delivery at Rick Dresses.",
+          hi: "नमस्ते! मैं RD-AI Assistant ✨ हूँ। Rick Dresses के order, payment और delivery में मदद कर सकता हूँ।",
+        };
+        m.innerHTML = `<div class="rounded-xl p-3 theme-muted">${welcome[rdAiLanguage]}</div>`;
+        q.innerHTML = rdAiFaq[rdAiLanguage]
+          .map(
+            (item, i) =>
+              `<button onclick="askRDAIQuestion(${i})" class="text-left text-xs rounded-xl border theme-muted p-2.5 hover:opacity-80">${rdEsc(item[0])}</button>`,
+          )
+          .join("");
+        document
+          .querySelectorAll(".rd-ai-lang")
+          .forEach((b, i) =>
+            b.classList.toggle(
+              "theme-accent-bg",
+              ["bn", "en", "hi"][i] === rdAiLanguage,
+            ),
+          );
+      }
+      window.addEventListener(
+        "scroll",
+        () => {
+          const b = document.getElementById("rd-back-to-top");
+          if (b) b.classList.toggle("hidden", window.scrollY < 450);
+        },
+        { passive: true },
+      );
+
+      window.openProductDetails = function (productId) {
+        if (!products.some((p) => p.id === productId)) return;
+        activeDetailProductId = productId;
+        renderProductDetail(productId);
+        document
+          .getElementById("product-detail-modal")
+          .classList.remove("hidden");
+        document.body.classList.add("overflow-hidden");
+        refreshIcons();
+      };
+      function renderProductDetail(productId) {
+        const p = products.find((x) => x.id === productId),
+          target = document.getElementById("product-detail-content");
+        if (!p || !target) return;
+        const price = getProductPricing(p);
+        const reviews = productReviews
+          .filter((r) => r.productId === productId)
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        const avg = reviews.length
+          ? reviews.reduce((n, r) => n + Number(r.rating || 0), 0) /
+            reviews.length
+          : 0;
+        const stars = (n) =>
+          "★".repeat(Math.max(0, Math.min(5, Number(n) || 0))) +
+          "☆".repeat(5 - Math.max(0, Math.min(5, Number(n) || 0)));
+        const image = p.image || getFallbackImage(p.category);
+        target.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-5 sm:gap-7">
+            <img src="${escapeProductText(image)}" alt="${escapeProductText(p.name)}" onclick="openLightbox('${escapeProductText(image)}','${escapeProductText(p.name)}')" class="w-full max-h-[520px] object-contain rounded-2xl bg-stone-100 border cursor-zoom-in">
+            <div class="space-y-4">
+              <div class="flex justify-between gap-2"><span class="px-3 py-1 rounded-full theme-accent-bg text-xs font-bold">${escapeProductText(p.category || "Collection")}</span><span class="text-xs font-bold ${Number(p.stock) > 0 ? "text-emerald-600" : "text-rose-600"}">${Number(p.stock) > 0 ? "In Stock (" + Number(p.stock) + ")" : "Out of Stock"}</span></div>
+              <h2 class="text-2xl sm:text-3xl font-black theme-text-primary">${escapeProductText(p.name)}</h2>
+              <div class="flex gap-2 items-center flex-wrap"><b class="text-2xl" style="color:var(--accent-secondary)">₹${Number(price.offer).toLocaleString("en-IN")}</b>${price.hasDiscount ? `<span class="line-through theme-text-muted">₹${Number(price.actual).toLocaleString("en-IN")}</span><b class="text-emerald-700 text-xs">${price.offPercent}% OFF</b>` : ""}</div>
+              <p class="text-amber-500 text-lg">${stars(Math.round(avg))} <span class="text-xs theme-text-muted">${avg.toFixed(1)} / 5 · ${reviews.length} review(s)</span></p>
+              <div class="border-t pt-4"><h3 class="font-extrabold mb-2">Description</h3><p class="text-sm leading-7 theme-text-secondary whitespace-pre-wrap">${escapeProductText(p.description || "Product details will be updated soon.")}</p></div>
+              <div class="flex gap-2"><button onclick="addToCart('${p.id}')" ${Number(p.stock) <= 0 ? "disabled" : ""} class="flex-1 py-3 rounded-xl theme-accent-bg font-bold disabled:opacity-40">Add to Cart</button><button onclick="buyNow('${p.id}')" ${Number(p.stock) <= 0 ? "disabled" : ""} class="flex-1 py-3 rounded-xl theme-accent-btn font-bold disabled:opacity-40">Buy Now</button></div>
+              <p class="text-[11px] theme-text-muted">Checkout requires customer login.</p>
+            </div>
+          </div>
+          <section class="mt-7 border-t pt-5">
+            <div class="flex justify-between flex-wrap gap-2"><h3 class="text-xl font-black">Customer Reviews</h3><b class="text-amber-500">${stars(Math.round(avg))} <span class="text-xs theme-text-muted">${avg.toFixed(1)} / 5</span></b></div>
+            <form onsubmit="submitProductReview(event,'${p.id}')" class="mt-4 p-4 rounded-xl border theme-muted space-y-3">
+              <p class="text-sm font-bold">${loggedInCustomer ? "Review as " + escapeProductText(loggedInCustomer.name) : "Login required to write a review"}</p>
+              <select id="product-review-rating" class="w-full sm:w-52 p-2.5 rounded-lg border theme-surface" ${loggedInCustomer ? "" : "disabled"}><option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Very good</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Fair</option><option value="1">★☆☆☆☆ — Poor</option></select>
+              <textarea id="product-review-text" rows="3" maxlength="600" placeholder="Share your experience..." class="w-full p-3 rounded-lg border theme-surface" ${loggedInCustomer ? "" : "disabled"}></textarea>
+              <button type="submit" class="px-5 py-2.5 rounded-xl theme-accent-bg text-sm font-bold disabled:opacity-40" ${loggedInCustomer ? "" : "disabled"}>${loggedInCustomer ? "Submit Review" : "Login to Review"}</button>
+              ${loggedInCustomer ? "" : '<button type="button" onclick="closeModal(\'product-detail-modal\');openUserAuthOrProfile()" class="ml-2 text-sm underline font-bold">Login / Register</button>'}
+            </form>
+            <div class="mt-4 space-y-3">${reviews.length ? reviews.map((r) => `<article class="p-4 rounded-xl border theme-surface"><div class="flex justify-between gap-2"><b class="text-sm">${escapeProductText(r.customerName || "Customer")}</b><span class="text-amber-500">${stars(r.rating)}</span></div><p class="text-sm theme-text-secondary mt-2 whitespace-pre-wrap">${escapeProductText(r.comment || "")}</p><time class="text-[11px] theme-text-muted block mt-2">${r.createdAt ? new Date(r.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : ""}</time></article>`).join("") : '<p class="text-sm text-center theme-text-muted py-5">No customer reviews yet.</p>'}</div>
+          </section>`;
+      }
+      window.submitProductReview = async function (event, productId) {
+        event.preventDefault();
+        if (!loggedInCustomer) {
+          showToast("Please login before reviewing.", "error");
+          openUserAuthOrProfile();
+          return;
+        }
+        const comment = document
+          .getElementById("product-review-text")
+          .value.trim();
+        const rating = Number(
+          document.getElementById("product-review-rating").value || 5,
+        );
+        if (!comment) {
+          showToast("Please write a review.", "info");
+          return;
+        }
+        const item = {
+          productId,
+          userId: loggedInCustomer.id,
+          customerName: loggedInCustomer.name,
+          rating,
+          comment,
+          createdAt: Date.now(),
+        };
+        try {
+          if (isFirebaseReady && db && firebaseAuthUser)
+            await addDoc(
+              collection(
+                db,
+                "artifacts",
+                appId,
+                "public",
+                "data",
+                "productReviews",
+              ),
+              item,
+            );
+          else {
+            productReviews.unshift({ id: "review_" + Date.now(), ...item });
+            localStorage.setItem(
+              "rick_dresses_product_reviews",
+              JSON.stringify(productReviews),
+            );
+            renderProductDetail(productId);
+          }
+          showToast("Thank you! Your review has been submitted.");
+        } catch (err) {
+          showToast("Could not submit review.", "error");
+        }
       };
 
       window.addToCart = function (productId) {
@@ -6786,6 +8442,11 @@
       };
 
       window.closeModal = function (id) {
+        if (arguments[0] === "product-detail-modal") {
+          document.body.classList.remove("overflow-hidden");
+          activeDetailProductId = null;
+        }
+
         const el = document.getElementById(id);
         if (el) el.classList.add("hidden");
       };
@@ -6815,6 +8476,7 @@
           renderAdminSpecialOffers();
           renderSpecialOffersCarousel();
         }
+        if (tabName === "reviews") renderAdminReviews();
         refreshIcons();
       };
 
@@ -7272,7 +8934,7 @@
                                 <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${o.paymentStatus === "Verified Paid" ? "bg-emerald-600 text-white" : "bg-rose-500/15 text-rose-600"}">
                                     ${o.paymentStatus || "Pending"}
                                 </span>
-                                <span class="text-xs theme-text-muted">${new Date(o.createdAt).toLocaleString()}</span>
+                                <span class="text-xs theme-text-muted">${escapeProductText(o.createdAtLocal || (o.createdAt ? new Date(o.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "full", timeStyle: "long" }) : "Time unavailable"))}</span>
                             </div>
                             <p class="text-sm font-bold theme-text-primary">${o.customerName} • <a href="tel:${o.customerPhone}" class="underline">${o.customerPhone}</a></p>
                             <p class="text-xs theme-text-secondary">Address: ${o.customerAddress}</p>
@@ -7637,7 +9299,195 @@
         }
       });
 
+      renderCustomerTestimonials();
       initApp();
+    </script>
+
+    <style>
+      /* Compact responsive header: logo, account and cart remain visible on every screen. */
+      #nav-settings-btn {
+        flex: 0 0 auto;
+      }
+      @media (max-width: 640px) {
+        header .flex.items-center.gap-1\.5,
+        header .flex.items-center.gap-2 {
+          min-width: 0;
+        }
+        #nav-user-btn {
+          padding: 0.5rem !important;
+        }
+        #nav-user-label {
+          max-width: 0 !important;
+          width: 0;
+          overflow: hidden;
+        }
+        #nav-cart-btn {
+          flex: 0 0 auto;
+        }
+        #rd-ai-panel {
+          left: 12px;
+          right: 12px;
+          bottom: 82px;
+          width: auto;
+          max-height: calc(100dvh - 100px);
+        }
+        #rd-ai-messages {
+          max-height: 25vh;
+        }
+        #rd-ai-questions {
+          max-height: 28vh;
+        }
+      }
+      #rd-ai-panel:not(.hidden) {
+        display: flex;
+        animation: rdAiPanelIn 0.18s ease-out both;
+      }
+      @keyframes rdAiPanelIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      #rd-ai-panel button,
+      #rd-ai-panel a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      #rd-ai-messages,
+      #rd-ai-questions {
+        scrollbar-width: thin;
+      }
+    </style>
+    <!-- RD-AI Assistant and Back-to-top -->
+    <div
+      id="rd-ai-panel"
+      class="hidden fixed bottom-[88px] right-4 z-[90] w-[min(390px,calc(100vw-32px))] max-h-[min(680px,calc(100dvh-112px))] rounded-2xl border shadow-2xl theme-surface overflow-hidden flex flex-col"
+      role="dialog"
+      aria-label="Rick Dresses help assistant"
+    >
+      <div
+        class="theme-accent-bg px-4 py-3 flex items-center justify-between text-white shrink-0"
+      >
+        <div class="flex items-center gap-2">
+          <span class="text-xl" aria-hidden="true">🤖</span>
+          <div class="text-sm font-bold">
+            Rick Dresses Help
+            <span class="block text-[11px] font-normal opacity-90"
+              >বাংলা / English / हिन्दी</span
+            >
+          </div>
+        </div>
+        <button
+          onclick="toggleRDAssistant(false)"
+          aria-label="Close assistant"
+          class="text-xl"
+        >
+          ×
+        </button>
+      </div>
+      <div
+        id="rd-ai-language"
+        class="flex gap-2 p-3 border-b theme-muted shrink-0"
+      >
+        <button
+          onclick="setRDAILanguage('bn')"
+          class="rd-ai-lang px-3 py-1 rounded-lg border text-sm"
+        >
+          বাংলা
+        </button>
+        <button
+          onclick="setRDAILanguage('en')"
+          class="rd-ai-lang px-3 py-1 rounded-lg border text-sm"
+        >
+          English
+        </button>
+        <button
+          onclick="setRDAILanguage('hi')"
+          class="rd-ai-lang px-3 py-1 rounded-lg border text-sm"
+        >
+          हिन्दी
+        </button>
+      </div>
+      <div
+        id="rd-ai-messages"
+        class="p-3 flex-1 min-h-[90px] max-h-[28vh] overflow-y-auto overscroll-contain text-sm space-y-2"
+        aria-live="polite"
+      ></div>
+      <div
+        id="rd-ai-questions"
+        class="p-3 pt-0 grid grid-cols-1 gap-2 overflow-y-auto max-h-[30vh] overscroll-contain"
+      ></div>
+      <div class="p-3 pt-2 border-t theme-muted shrink-0">
+        <a
+          href="tel:9734033538"
+          class="block text-center rounded-xl theme-accent-bg py-2.5 font-bold"
+          >📞 Contact Owner: 9734033538</a
+        >
+      </div>
+    </div>
+    <button
+      id="rd-ai-launcher"
+      onclick="toggleRDAssistant()"
+      class="fixed bottom-24 right-5 z-[89] rounded-full shadow-xl w-12 h-12 theme-accent-bg font-extrabold flex items-center justify-center text-2xl"
+      aria-label="Open help assistant"
+      title="Rick Dresses Help"
+    >
+      🤖
+    </button>
+    <button
+      id="rd-back-to-top"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      class="hidden fixed bottom-5 left-5 z-[80] rounded-full shadow-lg w-11 h-11 theme-accent-bg font-bold text-xl"
+      aria-label="Back to top"
+    >
+      ↑
+    </button>
+
+    <script>
+      // Progressive Web App install support (Chrome / Edge / Android)
+      (function () {
+        let deferredInstallPrompt = null;
+        const installButton = document.getElementById("install-app-btn");
+        window.addEventListener("beforeinstallprompt", function (event) {
+          event.preventDefault();
+          deferredInstallPrompt = event;
+          if (installButton) installButton.hidden = false;
+        });
+        window.addEventListener("appinstalled", function () {
+          deferredInstallPrompt = null;
+          if (installButton) installButton.hidden = true;
+          if (typeof window.showToast === "function")
+            window.showToast("Rick Dresses app installed successfully!");
+        });
+        window.installRickDressesApp = async function () {
+          if (!deferredInstallPrompt) {
+            alert(
+              "Install option is available from your browser menu: choose 'Install app' or 'Add to Home Screen'.",
+            );
+            return;
+          }
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          if (installButton) installButton.hidden = true;
+        };
+        if (
+          "serviceWorker" in navigator &&
+          /^https?:$/.test(location.protocol)
+        ) {
+          window.addEventListener("load", function () {
+            navigator.serviceWorker.register("./sw.js").catch(function (error) {
+              console.warn(
+                "Rick Dresses offline support could not be enabled:",
+                error,
+              );
+            });
+          });
+        }
+      })();
     </script>
   </body>
 </html>
