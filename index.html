@@ -9,8 +9,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Rick Dresses" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/rick2k2/rd-image/refs/heads/main/Rick%20Dresses%20Dp.png" />
-    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="./icons/rd-icon.svg" />
+    <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
     <title>Rick Dresses | Makhaltore, Murshidabad</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -308,6 +308,23 @@
       }
 
     
+
+      /* Reusable RD gradient loading ring for uploads, saves and long data actions */
+      #rd-global-loader { position:fixed; inset:0; z-index:200000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(8,12,24,.42); backdrop-filter:blur(5px); }
+      #rd-global-loader.is-visible { display:flex; animation:rdLoaderFade .18s ease-out both; }
+      .rd-loader-card { min-width:190px; padding:22px 28px; border:1px solid rgba(255,255,255,.22); border-radius:22px; background:rgba(20,27,43,.94); color:#fff; text-align:center; box-shadow:0 24px 70px rgba(0,0,0,.28); }
+      .rd-gradient-ring { width:54px; height:54px; margin:0 auto 12px; border-radius:50%; padding:5px; background:conic-gradient(from 0deg,#fbbf24,#fb7185,#a78bfa,#22d3ee,#34d399,#fbbf24); animation:rdRingSpin .85s linear infinite; box-shadow:0 0 24px rgba(167,139,250,.32); }
+      .rd-gradient-ring::after { content:""; display:block; width:100%; height:100%; border-radius:50%; background:#172033; }
+      .rd-loader-caption { font-size:13px; font-weight:800; letter-spacing:.02em; }
+      .rd-loader-sub { margin-top:4px; color:rgba(255,255,255,.68); font-size:11px; }
+      @keyframes rdRingSpin { to { transform:rotate(360deg); } }
+      @keyframes rdLoaderFade { from { opacity:0; } to { opacity:1; } }
+      .rd-intro-loader { display:flex; align-items:center; justify-content:center; gap:9px; margin:18px auto 0; color:rgba(255,232,190,.8); font-size:11px; font-weight:700; letter-spacing:.08em; }
+      .rd-intro-loader .rd-gradient-ring { width:24px; height:24px; padding:3px; margin:0; }
+      .rd-intro-loader .rd-gradient-ring::after { background:#3a0a18; }
+      #install-rick-dresses-btn[aria-disabled="true"] { opacity:.78; }
+      @media (prefers-reduced-motion: reduce) { .rd-gradient-ring { animation-duration:2.5s; } }
+
       /* Mobile-first readability and touch-friendly layout */
       html { font-size: 17px; -webkit-text-size-adjust: 100%; }
       body { min-width: 320px; }
@@ -458,6 +475,9 @@
           "moveSpecialOffer",
           "goToSpecialOfferSlide",
           "previewSpecialOfferImage",
+          "handleSaveHeaderControl",
+          "loadHeaderControlForm",
+          "clearHeaderImage",
         ];
         window.__earlyCalls = [];
         globalFns.forEach(function (fnName) {
@@ -489,6 +509,7 @@
         <p class="rd-intro-subtitle">Style · Elegance · Family</p>
         <div class="rd-intro-progress" aria-hidden="true"><span></span></div>
         <p class="rd-intro-welcome">Your style journey begins here</p>
+        <div class="rd-intro-loader"><span class="rd-gradient-ring" aria-hidden="true"></span><span>PLEASE WAIT...</span></div>
       </div>
     </div>
     <script>
@@ -668,6 +689,7 @@
     <main id="storefront-view" class="flex-1">
       <!-- Hero Banner -->
       <section
+        id="storefront-hero-section"
         style="
           background: linear-gradient(
             135deg,
@@ -697,14 +719,12 @@
             <h2
               class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white"
             >
-              <span data-i18n="hero_title_prefix"
-                >Timeless Elegance & Family Fashion at</span
-              >
-              <span style="color: var(--accent-text)">Rick Dresses</span>
+              <span id="hero-title-text">Timeless Elegance & Family Fashion at</span>
+              <span id="hero-brand-text" style="color: var(--accent-text)">Rick Dresses</span>
             </h2>
             <p
               class="opacity-90 text-sm sm:text-base max-w-xl leading-relaxed text-white/90"
-              data-i18n="hero_subtitle"
+              id="hero-subtitle-text"
             >
               Explore handpicked Baluchari & Tant Sarees, Menswear, Ladies
               Kurtis, and Kids Festive Outfits in Murshidabad. Pay easily via
@@ -713,54 +733,42 @@
             <div
               class="bg-black/30 backdrop-blur-xs border border-white/20 rounded-2xl p-4 max-w-md space-y-1.5 text-white"
             >
-              <p class="font-bengali font-bold text-base">
-                প্রোঃ- বিপদ ভঞ্জন সাহা (Bipad Bhanjan Saha)
-              </p>
-              <p class="font-bengali text-sm flex items-center gap-1.5">
-                <i data-lucide="map-pin" class="w-4 h-4 shrink-0"></i>
-                মাখালতোড়, মনসাতলা, মুর্শিদাবাদ
-              </p>
-              <p class="text-sm flex items-center gap-1.5">
-                <i data-lucide="phone" class="w-4 h-4 shrink-0"></i> Contact:
-                <a href="tel:9734033538" class="font-semibold underline"
-                  >9734033538</a
-                >
-              </p>
+              <p id="hero-owner-name" class="font-bengali font-bold text-base">প্রোঃ- বিপদ ভঞ্জন সাহা (Bipad Bhanjan Saha)</p>
+              <p id="hero-owner-address" class="font-bengali text-sm flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 shrink-0"></i><span>মাখালতোড়, মনসাতলা, মুর্শিদাবাদ</span></p>
+              <p class="text-sm flex items-center gap-1.5"><i data-lucide="phone" class="w-4 h-4 shrink-0"></i><span id="hero-contact-label">Contact:</span><a id="hero-contact-link" href="tel:9734033538" class="font-semibold underline">9734033538</a></p>
               <div class="pt-1 flex flex-wrap gap-3">
                 <a
-                  href="https://share.google/McO9IUPTi7SncK85L"
+                  id="hero-map-link" href="https://share.google/McO9IUPTi7SncK85L"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-1.5 text-xs font-bold underline hover:opacity-80"
                 >
-                  <i data-lucide="navigation" class="w-3.5 h-3.5"></i> View Shop
-                  Location on Google Maps
+                  <i data-lucide="navigation" class="w-3.5 h-3.5"></i> <span id="hero-map-label">View Shop Location on Google Maps</span>
                 </a>
                 <a
-                  href="https://wa.me/919734033538"
+                  id="hero-whatsapp-link" href="https://wa.me/919734033538"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 underline hover:opacity-80"
                 >
-                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Chat
-                  on WhatsApp
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> <span id="hero-whatsapp-label">Chat on WhatsApp</span>
                 </a>
               </div>
             </div>
             <div class="flex flex-wrap gap-3 pt-2">
               <a
-                href="#catalog-section"
+                id="hero-explore-link" href="#catalog-section"
                 class="px-6 py-3 rounded-xl theme-accent-btn font-bold text-sm shadow-lg transition flex items-center gap-2"
               >
                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                <span data-i18n="btn_explore">Explore Collection</span>
+                <span id="hero-explore-label">Explore Collection</span>
               </a>
               <button
                 onclick="openUserAuthOrProfile()"
                 class="px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/25 transition flex items-center gap-2"
               >
                 <i data-lucide="user-plus" class="w-4 h-4"></i>
-                <span data-i18n="btn_account">My Account & Orders</span>
+                <span id="hero-account-label">My Account & Orders</span>
               </button>
             </div>
           </div>
@@ -770,7 +778,7 @@
                 class="rounded-2xl overflow-hidden border-2 border-white/25 shadow-2xl h-48 bg-black/20"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80"
+                  id="hero-image-1" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80"
                   onerror="
                     this.src =
                       'https://placehold.co/600x400/4a0818/fde68a?text=Designer+Sarees'
@@ -783,7 +791,7 @@
                 class="rounded-2xl overflow-hidden border-2 border-white/25 shadow-2xl h-40 bg-black/20"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80"
+                  id="hero-image-2" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80"
                   onerror="
                     this.src =
                       'https://placehold.co/600x400/4a0818/fde68a?text=Mens+Collection'
@@ -798,7 +806,7 @@
                 class="rounded-2xl overflow-hidden border-2 border-white/25 shadow-2xl h-40 bg-black/20"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80"
+                  id="hero-image-3" src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80"
                   onerror="
                     this.src =
                       'https://placehold.co/600x400/4a0818/fde68a?text=Kids+Wear'
@@ -811,7 +819,7 @@
                 class="rounded-2xl overflow-hidden border-2 border-white/25 shadow-2xl h-48 bg-black/20"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80"
+                  id="hero-image-4" src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80"
                   onerror="
                     this.src =
                       'https://placehold.co/600x400/4a0818/fde68a?text=Ethnic+Wear'
@@ -1096,6 +1104,13 @@
           class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold theme-surface border whitespace-nowrap transition flex items-center gap-2"
         >
           <i data-lucide="images" class="w-4 h-4"></i> Special Offers Carousel
+        </button>
+        <button
+          onclick="switchAdminTab('header-control')"
+          id="tab-btn-header-control"
+          class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold theme-surface border whitespace-nowrap transition flex items-center gap-2"
+        >
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Header Control
         </button>
         <button
           onclick="switchAdminTab('customers')"
@@ -2327,6 +2342,59 @@
           </div>
         </div>
       </div>
+      <!-- ADMIN TAB: STOREFRONT HEADER / HERO CONTENT CONTROL -->
+      <div id="admin-tab-header-control" class="admin-tab-content hidden space-y-6">
+        <div class="rounded-2xl p-5 sm:p-6 border theme-surface shadow-xs">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-xl font-extrabold theme-text-primary flex items-center gap-2"><i data-lucide="layout-dashboard" class="w-5 h-5"></i> Header Control</h3>
+              <p class="text-sm theme-text-muted mt-1">এখান থেকে Home page-এর উপরের সম্পূর্ণ Hero section-এর লেখা, যোগাযোগের তথ্য, button এবং চারটি ছবি পরিবর্তন করতে পারবে। পরিবর্তন Firebase Realtime Database-এ save হবে।</p>
+            </div>
+            <span id="header-control-sync-status" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">Ready</span>
+          </div>
+          <form id="header-control-form" onsubmit="handleSaveHeaderControl(event)" class="space-y-6">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div><label class="text-xs font-bold theme-text-secondary block mb-1" for="hc-badge">Top badge text</label><input id="hc-badge" maxlength="90" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></div>
+              <div><label class="text-xs font-bold theme-text-secondary block mb-1" for="hc-brand">Brand name</label><input id="hc-brand" maxlength="50" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></div>
+              <div class="md:col-span-2"><label class="text-xs font-bold theme-text-secondary block mb-1" for="hc-title">Main heading</label><textarea id="hc-title" rows="2" maxlength="180" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></textarea></div>
+              <div class="md:col-span-2"><label class="text-xs font-bold theme-text-secondary block mb-1" for="hc-subtitle">Description</label><textarea id="hc-subtitle" rows="3" maxlength="500" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></textarea></div>
+            </div>
+            <div class="rounded-xl border theme-muted p-4 space-y-3">
+              <h4 class="font-extrabold theme-text-primary">Shop owner & contact details</h4>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div><label class="text-xs font-bold theme-text-secondary block mb-1" for="hc-owner">Owner name / shop line</label><input id="hc-owner" maxlength="120" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></div>
+                <div><label class="text-xs font-bold theme-text-secondary block mb-1" for="hc-address">Shop address</label><input id="hc-address" maxlength="180" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></div>
+                <div><label class="text-xs font-bold theme-text-secondary block mb-1" for="hc-contact-label">Contact label</label><input id="hc-contact-label" maxlength="30" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></div>
+                <div><label class="text-xs font-bold theme-text-secondary block mb-1" for="hc-phone">Phone number</label><input id="hc-phone" maxlength="25" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></div>
+                <div><label class="text-xs font-bold theme-text-secondary block mb-1" for="hc-map-label">Google Maps link label</label><input id="hc-map-label" maxlength="80" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></div>
+                <div><label class="text-xs font-bold theme-text-secondary block mb-1" for="hc-map-url">Google Maps URL</label><input id="hc-map-url" maxlength="500" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></div>
+                <div><label class="text-xs font-bold theme-text-secondary block mb-1" for="hc-wa-label">WhatsApp link label</label><input id="hc-wa-label" maxlength="80" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></div>
+                <div><label class="text-xs font-bold theme-text-secondary block mb-1" for="hc-wa-url">WhatsApp URL</label><input id="hc-wa-url" maxlength="500" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></div>
+              </div>
+            </div>
+            <div class="rounded-xl border theme-muted p-4 space-y-3">
+              <h4 class="font-extrabold theme-text-primary">Hero buttons</h4>
+              <div class="grid md:grid-cols-2 gap-3">
+                <div><label class="text-xs font-bold theme-text-secondary block mb-1" for="hc-explore-label">Explore button text</label><input id="hc-explore-label" maxlength="50" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></div>
+                <div><label class="text-xs font-bold theme-text-secondary block mb-1" for="hc-explore-link">Explore button link</label><input id="hc-explore-link" maxlength="500" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></div>
+                <div><label class="text-xs font-bold theme-text-secondary block mb-1" for="hc-account-label">Account button text</label><input id="hc-account-label" maxlength="50" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></div>
+              </div>
+            </div>
+            <div class="rounded-xl border theme-muted p-4 space-y-3">
+              <div><h4 class="font-extrabold theme-text-primary">Hero images (4 slots)</h4><p class="text-xs theme-text-muted mt-1">প্রতিটি ছবি আলাদা করে compress করে Realtime Database-এ রাখা হবে। Firebase Storage লাগবে না। নতুন ছবি না দিলে আগের ছবিই থাকবে।</p></div>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="space-y-2"><img id="hc-preview-1" class="w-full h-28 object-cover rounded-lg border theme-surface" alt="Hero image 1 preview"><label class="text-xs font-bold theme-text-secondary block" for="hc-image-1">Image 1 – Saree</label><input id="hc-image-1" type="file" accept="image/jpeg,image/png,image/webp" class="w-full text-xs"><button type="button" onclick="clearHeaderImage(1)" class="text-xs text-rose-600 font-bold">Remove image</button></div>
+                <div class="space-y-2"><img id="hc-preview-2" class="w-full h-28 object-cover rounded-lg border theme-surface" alt="Hero image 2 preview"><label class="text-xs font-bold theme-text-secondary block" for="hc-image-2">Image 2 – Menswear</label><input id="hc-image-2" type="file" accept="image/jpeg,image/png,image/webp" class="w-full text-xs"><button type="button" onclick="clearHeaderImage(2)" class="text-xs text-rose-600 font-bold">Remove image</button></div>
+                <div class="space-y-2"><img id="hc-preview-3" class="w-full h-28 object-cover rounded-lg border theme-surface" alt="Hero image 3 preview"><label class="text-xs font-bold theme-text-secondary block" for="hc-image-3">Image 3 – Kidswear</label><input id="hc-image-3" type="file" accept="image/jpeg,image/png,image/webp" class="w-full text-xs"><button type="button" onclick="clearHeaderImage(3)" class="text-xs text-rose-600 font-bold">Remove image</button></div>
+                <div class="space-y-2"><img id="hc-preview-4" class="w-full h-28 object-cover rounded-lg border theme-surface" alt="Hero image 4 preview"><label class="text-xs font-bold theme-text-secondary block" for="hc-image-4">Image 4 – Ethnic wear</label><input id="hc-image-4" type="file" accept="image/jpeg,image/png,image/webp" class="w-full text-xs"><button type="button" onclick="clearHeaderImage(4)" class="text-xs text-rose-600 font-bold">Remove image</button></div>
+              </div>
+              <p id="hc-image-status" class="text-xs theme-text-muted" aria-live="polite">No new images selected.</p>
+            </div>
+            <div class="flex flex-wrap gap-2"><button id="hc-save-btn" type="submit" class="px-6 py-3 rounded-xl theme-accent-bg font-extrabold text-sm">Save Header Content</button><button type="button" onclick="loadHeaderControlForm()" class="px-5 py-3 rounded-xl border theme-surface font-bold text-sm">Reset form</button></div>
+          </form>
+        </div>
+      </div>
+
       <!-- ADMIN TAB: LIVE SPECIAL OFFERS CAROUSEL MANAGEMENT -->
       <div id="admin-tab-special-offers" class="admin-tab-content hidden space-y-6">
         <div class="rounded-2xl p-5 sm:p-6 border theme-surface shadow-xs">
@@ -2336,7 +2404,7 @@
                 <i data-lucide="images" class="w-5 h-5" style="color:var(--accent-secondary)"></i>
                 <h3 class="text-xl font-extrabold theme-text-primary">Live Special Offers Carousel</h3>
               </div>
-              <p class="text-sm theme-text-muted mt-1 max-w-3xl">Create and manage promotional slides shown on the customer homepage. Changes sync through Firebase Realtime Database and appear on visitors' screens live.</p>
+              <p class="text-sm theme-text-muted mt-1 max-w-3xl">Create and manage promotional slides shown on the customer homepage. Changes sync through Firebase Realtime Database and appear on visitors' screens live. Images are optional; selected images are optimized and saved with the offer data, without Firebase Storage.</p>
             </div>
             <span id="special-offers-sync-status" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">Firebase live sync</span>
           </div>
@@ -2365,10 +2433,10 @@
                   <textarea id="special-offer-description" rows="3" maxlength="260" placeholder="Tell customers about this collection or offer..." class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface"></textarea>
                 </div>
                 <div>
-                  <label for="special-offer-image-file" class="text-xs font-bold theme-text-secondary block mb-1">Upload banner image *</label>
-                  <input id="special-offer-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="handleSpecialOfferImageSelected(this)" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface file:mr-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-amber-100 file:text-amber-900 file:font-bold">
+                  <label for="special-offer-image-file" class="text-xs font-bold theme-text-secondary block mb-1">Upload banner image (optional)</label>
+                  <input id="special-offer-image-file" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleSpecialOfferImageSelected(this)" class="w-full px-3 py-2.5 rounded-xl border text-sm theme-surface file:mr-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-amber-100 file:text-amber-900 file:font-bold">
                   <input id="special-offer-image-url" type="hidden" value="">
-                  <p id="special-offer-image-help" class="text-[11px] theme-text-muted mt-1">Choose an image from your device. It will upload to Firebase Storage and its link will be saved automatically. Recommended size: wide 1200 × 700; maximum file size: 10 MB.</p>
+                  <p id="special-offer-image-help" class="text-[11px] theme-text-muted mt-1">Image optional. If selected, it will be resized and saved with the offer data (Firebase Storage is not required). Recommended wide image; maximum source size: 10 MB.</p>
                   <p id="special-offer-upload-status" class="text-[11px] font-semibold theme-text-secondary mt-1" aria-live="polite">No image selected yet.</p>
                   <img id="special-offer-image-preview" src="https://placehold.co/900x500/4a0818/fde68a?text=Offer+Image+Preview" alt="Offer image preview" class="mt-2 w-full h-32 object-cover rounded-xl border theme-surface" onerror="this.src='https://placehold.co/900x500/4a0818/fde68a?text=Image+Not+Available'">
                 </div>
@@ -2746,6 +2814,24 @@
                 </button>
               </div>
             </div>
+          </div>
+
+          <!-- Customer PWA installation shortcut -->
+          <div class="p-4 rounded-2xl border theme-muted flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl theme-accent-bg flex items-center justify-center shrink-0"><i data-lucide="download" class="w-5 h-5"></i></div>
+              <div class="min-w-0"><p class="text-sm font-extrabold theme-text-primary">Install Rick Dresses</p><p id="install-rick-dresses-status" class="text-xs theme-text-muted">Install the app for quick access.</p></div>
+            </div>
+            <button type="button" id="install-rick-dresses-btn" onclick="installRickDressesApp()" class="px-4 py-2.5 rounded-xl theme-accent-bg text-sm font-bold shrink-0">Install</button>
+          </div>
+
+          <!-- Customer push notification opt-in -->
+          <div class="p-4 rounded-2xl border theme-muted flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl theme-accent-bg flex items-center justify-center shrink-0"><i data-lucide="bell-ring" class="w-5 h-5"></i></div>
+              <div class="min-w-0"><p class="text-sm font-extrabold theme-text-primary">New Offers & Product Updates</p><p id="rd-push-status" class="text-xs theme-text-muted">Get alerts when Rick Dresses publishes new products or offers.</p></div>
+            </div>
+            <button type="button" id="rd-enable-push-btn" onclick="enableRickDressesNotifications()" class="px-4 py-2.5 rounded-xl theme-accent-bg text-sm font-bold shrink-0">Enable</button>
           </div>
 
           <!-- Admin access only: other quick/store shortcuts removed -->
@@ -3359,6 +3445,7 @@
         uploadBytes,
         getDownloadURL,
       } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+      import { getMessaging, getToken, onMessage, isSupported as isMessagingSupported } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-messaging.js";
 
       // Small Firestore-compatible adapter so the existing store logic can use
       // Firebase Realtime Database without rewriting every product/order form.
@@ -3426,6 +3513,68 @@
         messagingSenderId: "34294739477",
         appId: "1:34294739477:web:94147e9871f7f6fa40541c",
         measurementId: "G-ZNWQ2WDZCQ",
+      };
+      // Firebase Console > Project Settings > Cloud Messaging > Web Push certificates.
+      // Paste the generated public VAPID key here before enabling browser push notifications.
+      const RD_FIREBASE_VAPID_KEY = "PASTE_YOUR_FIREBASE_WEB_PUSH_VAPID_PUBLIC_KEY_HERE";
+      let rdMessaging = null;
+      let rdForegroundMessageHandlerReady = false;
+      const rdAnnouncementsRef = () => collection(db, "artifacts", appId, "public", "data", "announcements");
+      async function publishRickDressesAnnouncement(payload) {
+        if (!isFirebaseReady || !db || !firebaseAuthUser) return false;
+        try {
+          const refPath = rdAnnouncementsRef();
+          await addDoc(refPath, { ...payload, createdAt: Date.now(), source: "admin" });
+          return true;
+        } catch (err) {
+          console.warn("Announcement publish failed:", err);
+          return false;
+        }
+      }
+      window.enableRickDressesNotifications = async function () {
+        const status = document.getElementById("rd-push-status");
+        const button = document.getElementById("rd-enable-push-btn");
+        const setStatus = (message) => { if (status) status.textContent = message; };
+        try {
+          if (!("Notification" in window) || !("serviceWorker" in navigator)) {
+            setStatus("This browser does not support web notifications."); return;
+          }
+          if (Notification.permission === "denied") {
+            setStatus("Notifications are blocked. Allow them in browser site settings."); return;
+          }
+          if (RD_FIREBASE_VAPID_KEY.startsWith("PASTE_")) {
+            setStatus("Push setup pending: add the Firebase Web Push VAPID key first.");
+            if (typeof showToast === "function") showToast("Firebase Web Push VAPID key configure করতে হবে।", "error");
+            return;
+          }
+          if (!isFirebaseReady || !auth?.currentUser) { setStatus("Connecting securely. Please try again in a moment."); return; }
+          const supported = await isMessagingSupported();
+          if (!supported) { setStatus("Push notifications are not supported by this browser."); return; }
+          const permission = await Notification.requestPermission();
+          if (permission !== "granted") { setStatus("Notification permission was not granted."); return; }
+          const registration = await navigator.serviceWorker.ready;
+          rdMessaging = rdMessaging || getMessaging();
+          const token = await getToken(rdMessaging, { vapidKey: RD_FIREBASE_VAPID_KEY, serviceWorkerRegistration: registration });
+          if (!token) throw new Error("Firebase did not return a device token.");
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "pushTokens", auth.currentUser.uid), {
+            token, uid: auth.currentUser.uid, updatedAt: Date.now(), userAgent: navigator.userAgent.slice(0,180)
+          });
+          setStatus("Notifications enabled. New products and offers will alert this device.");
+          if (button) button.textContent = "Enabled";
+          if (!rdForegroundMessageHandlerReady) {
+            onMessage(rdMessaging, (payload) => {
+              const n = payload.notification || {};
+              if (Notification.permission === "granted" && document.visibilityState === "visible") {
+                try { new Notification(n.title || "Rick Dresses", { body: n.body || "A new update is available.", icon: "./icons/icon-192.png", data: payload.data || {} }); } catch (_) {}
+              }
+            });
+            rdForegroundMessageHandlerReady = true;
+          }
+          if (typeof showToast === "function") showToast("Rick Dresses notifications enabled!");
+        } catch (err) {
+          console.error("Push notification setup failed:", err);
+          setStatus(`Could not enable notifications: ${err.message || err}`);
+        }
       };
       const FIREBASE_APP_ID = "rick-dresses-store";
       // =====================================================================
@@ -4114,6 +4263,32 @@
       let bills = [];
       let scheduledEntries = [];
       let specialOffers = getStarterSpecialOffers();
+      const defaultHeaderContent = {
+        badge: "Festive & Everyday Fashion House",
+        title: "Timeless Elegance & Family Fashion at",
+        brand: "Rick Dresses",
+        subtitle: "Explore handpicked Baluchari & Tant Sarees, Menswear, Ladies Kurtis, and Kids Festive Outfits in Murshidabad. Pay easily via Shop QR or Cash on Delivery.",
+        owner: "প্রোঃ- বিপদ ভঞ্জন সাহা (Bipad Bhanjan Saha)",
+        address: "মাখালতোড়, মনসাতলা, মুর্শিদাবাদ",
+        contactLabel: "Contact:",
+        phone: "9734033538",
+        mapLabel: "View Shop Location on Google Maps",
+        mapUrl: "https://share.google/McO9IUPTi7SncK85L",
+        whatsappLabel: "Chat on WhatsApp",
+        whatsappUrl: "https://wa.me/919734033538",
+        exploreLabel: "Explore Collection",
+        exploreLink: "#catalog-section",
+        accountLabel: "My Account & Orders",
+        images: [
+          "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80"
+        ]
+      };
+      let headerContentSettings = JSON.parse(JSON.stringify(defaultHeaderContent));
+      let pendingHeaderImages = [null, null, null, null];
+      let removedHeaderImages = [false, false, false, false];
       let pendingSpecialOfferImageFile = null;
       let specialOfferPreviewObjectUrl = null;
       let activeSpecialOfferIndex = 0;
@@ -4536,8 +4711,7 @@
         if (adminTools) adminTools.classList.toggle("hidden", !isAdminAuthenticated);
         const toneSelect = document.getElementById("settings-order-tone-select");
         if (toneSelect) toneSelect.value = selectedOrderTone || "classic";
-        const installShortcut = document.getElementById("settings-install-app-btn");
-        if (installShortcut) installShortcut.classList.toggle("hidden", !window.deferredInstallPrompt);
+        if (typeof window.refreshRickDressesInstallStatus === "function") window.refreshRickDressesInstallStatus();
         document.getElementById("user-settings-modal").classList.remove("hidden");
         refreshIcons();
       };
@@ -4560,6 +4734,119 @@
           if (raw) userPrefs = { ...userPrefs, ...JSON.parse(raw) };
         } catch (e) {}
       }
+
+      // =====================================================================
+      // HEADER CONTROL: editable storefront hero content and images
+      // =====================================================================
+      function safeHeaderUrl(value, fallback = "#catalog-section") {
+        const raw = String(value || "").trim();
+        if (!raw) return fallback;
+        if (raw.startsWith("#")) return raw;
+        try { const parsed = new URL(raw, window.location.href); return ["http:", "https:"].includes(parsed.protocol) ? parsed.href : fallback; }
+        catch (_) { return fallback; }
+      }
+
+      function applyHeaderContent() {
+        const c = { ...defaultHeaderContent, ...(headerContentSettings || {}) };
+        const put = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value ?? ""; };
+        put("hero-badge-text", c.badge);
+        put("hero-title-text", c.title);
+        put("hero-brand-text", c.brand);
+        put("hero-subtitle-text", c.subtitle);
+        put("hero-owner-name", c.owner);
+        const address = document.getElementById("hero-owner-address");
+        if (address) { const span = address.querySelector("span"); if (span) span.textContent = c.address || ""; }
+        put("hero-contact-label", c.contactLabel);
+        const phone = document.getElementById("hero-contact-link");
+        if (phone) { phone.textContent = c.phone || ""; phone.href = c.phone ? `tel:${String(c.phone).replace(/[^0-9+]/g, "")}` : "#"; }
+        const map = document.getElementById("hero-map-link"); if (map) map.href = safeHeaderUrl(c.mapUrl, "#");
+        put("hero-map-label", c.mapLabel);
+        const wa = document.getElementById("hero-whatsapp-link"); if (wa) wa.href = safeHeaderUrl(c.whatsappUrl, "#");
+        put("hero-whatsapp-label", c.whatsappLabel);
+        put("hero-explore-label", c.exploreLabel);
+        const explore = document.getElementById("hero-explore-link"); if (explore) explore.href = safeHeaderUrl(c.exploreLink);
+        put("hero-account-label", c.accountLabel);
+        (c.images || []).forEach((src, index) => { const img = document.getElementById(`hero-image-${index + 1}`); if (img && src) img.src = src; });
+      }
+
+      function loadHeaderControlForm() {
+        const c = { ...defaultHeaderContent, ...(headerContentSettings || {}) };
+        const fields = {
+          "hc-badge": "badge", "hc-title": "title", "hc-brand": "brand", "hc-subtitle": "subtitle",
+          "hc-owner": "owner", "hc-address": "address", "hc-contact-label": "contactLabel", "hc-phone": "phone",
+          "hc-map-label": "mapLabel", "hc-map-url": "mapUrl", "hc-wa-label": "whatsappLabel", "hc-wa-url": "whatsappUrl",
+          "hc-explore-label": "exploreLabel", "hc-explore-link": "exploreLink", "hc-account-label": "accountLabel"
+        };
+        Object.entries(fields).forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.value = c[key] ?? ""; });
+        (c.images || []).forEach((src, index) => { const preview = document.getElementById(`hc-preview-${index + 1}`); if (preview) preview.src = src || "https://placehold.co/600x400?text=No+Image"; });
+        for (let i = 1; i <= 4; i++) { const input = document.getElementById(`hc-image-${i}`); if (input) input.value = ""; }
+        pendingHeaderImages = [null, null, null, null];
+        removedHeaderImages = [false, false, false, false];
+        const status = document.getElementById("hc-image-status"); if (status) status.textContent = "No new images selected.";
+      }
+
+      window.clearHeaderImage = function (slot) {
+        const index = Number(slot) - 1; if (index < 0 || index > 3) return;
+        pendingHeaderImages[index] = null; removedHeaderImages[index] = true;
+        const input = document.getElementById(`hc-image-${slot}`); if (input) input.value = "";
+        const preview = document.getElementById(`hc-preview-${slot}`); if (preview) preview.src = "https://placehold.co/600x400/0f766e/ffffff?text=Image+Removed";
+        const status = document.getElementById("hc-image-status"); if (status) status.textContent = `Image ${slot} will be removed when you save.`;
+      };
+
+      async function compressHeaderImage(file) {
+        if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("Please select a JPG, PNG or WEBP image.");
+        if (file.size > 12 * 1024 * 1024) throw new Error("Image must be smaller than 12 MB.");
+        let bitmap;
+        if (window.createImageBitmap) bitmap = await createImageBitmap(file);
+        else bitmap = await new Promise((resolve, reject) => { const img = new Image(); const url = URL.createObjectURL(file); img.onload = () => { URL.revokeObjectURL(url); resolve(img); }; img.onerror = () => reject(new Error("Could not read image.")); img.src = url; });
+        const scale = Math.min(1, 1000 / bitmap.width, 750 / bitmap.height);
+        const canvas = document.createElement("canvas"); canvas.width = Math.max(1, Math.round(bitmap.width * scale)); canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        const ctx = canvas.getContext("2d", { alpha: false }); ctx.fillStyle = "#f8fafc"; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height); bitmap.close?.();
+        const data = canvas.toDataURL("image/jpeg", 0.68);
+        if (data.length > 650000) throw new Error("Compressed image is still too large. Please choose another image.");
+        return data;
+      }
+
+      for (let i = 1; i <= 4; i++) {
+        const input = document.getElementById(`hc-image-${i}`);
+        input?.addEventListener("change", () => {
+          const file = input.files?.[0]; if (!file) return;
+          if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { input.value = ""; showToast("Choose JPG, PNG or WEBP image.", "error"); return; }
+          pendingHeaderImages[i - 1] = file; removedHeaderImages[i - 1] = false;
+          const url = URL.createObjectURL(file); const preview = document.getElementById(`hc-preview-${i}`); if (preview) { const old = preview.dataset.objectUrl; if (old) URL.revokeObjectURL(old); preview.dataset.objectUrl = url; preview.src = url; }
+          const status = document.getElementById("hc-image-status"); if (status) status.textContent = `Image ${i} selected. It will be compressed before saving.`;
+        });
+      }
+
+      window.handleSaveHeaderControl = async function (event) {
+        event.preventDefault();
+        if (!isAdminAuthenticated) { showToast("Please unlock Admin Panel first.", "error"); return; }
+        const get = (id) => document.getElementById(id)?.value?.trim() || "";
+        const next = { ...defaultHeaderContent, ...(headerContentSettings || {}),
+          badge: get("hc-badge"), title: get("hc-title"), brand: get("hc-brand"), subtitle: get("hc-subtitle"),
+          owner: get("hc-owner"), address: get("hc-address"), contactLabel: get("hc-contact-label"), phone: get("hc-phone"),
+          mapLabel: get("hc-map-label"), mapUrl: safeHeaderUrl(get("hc-map-url"), "#"), whatsappLabel: get("hc-wa-label"), whatsappUrl: safeHeaderUrl(get("hc-wa-url"), "#"),
+          exploreLabel: get("hc-explore-label"), exploreLink: safeHeaderUrl(get("hc-explore-link")), accountLabel: get("hc-account-label"), images: [...(headerContentSettings.images || defaultHeaderContent.images)]
+        };
+        const button = document.getElementById("hc-save-btn"); const status = document.getElementById("header-control-sync-status");
+        if (button) { button.disabled = true; button.textContent = "Saving…"; }
+        if (status) status.textContent = "Saving changes…";
+        try {
+          for (let i = 0; i < 4; i++) {
+            if (removedHeaderImages[i]) next.images[i] = "";
+            else if (pendingHeaderImages[i]) next.images[i] = await compressHeaderImage(pendingHeaderImages[i]);
+          }
+          if (!isFirebaseReady || !db || !firebaseAuthUser) throw new Error("Firebase is not connected. Please reconnect before saving Header Control.");
+          await setDoc(collection(db, "artifacts", appId, "public", "data", "headerContent"), next);
+          headerContentSettings = next; saveLocalSnapshot(); applyHeaderContent(); loadHeaderControlForm();
+          if (status) status.textContent = "Saved • Live on storefront";
+          showToast("Header content updated successfully!");
+        } catch (err) {
+          console.error("Header Control save failed:", err);
+          if (status) status.textContent = "Save failed";
+          showToast(`Could not save Header Control: ${err.message || err}`, "error");
+        } finally { if (button) { button.disabled = false; button.textContent = "Save Header Content"; } }
+      };
 
       // =====================================================================
       // LIVE SPECIAL OFFERS CAROUSEL: storefront rendering + admin controls
@@ -4615,8 +4902,11 @@
       }
 
       function safeOfferImageUrl(value) {
+        const raw = String(value || "").trim();
+        // Allow optimized image data saved in Realtime Database; never allow arbitrary data URLs.
+        if (/^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(raw)) return raw;
         try {
-          const url = new URL(String(value || ""), window.location.href);
+          const url = new URL(raw, window.location.href);
           return ["http:", "https:"].includes(url.protocol) ? url.href : "";
         } catch (e) { return ""; }
       }
@@ -4632,7 +4922,7 @@
 
       function getVisibleSpecialOffers() {
         return (Array.isArray(specialOffers) ? specialOffers : [])
-          .filter((offer) => offer && offer.active !== false && offer.title && safeOfferImageUrl(offer.image))
+          .filter((offer) => offer && offer.active !== false && offer.title)
           .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
       }
 
@@ -4683,9 +4973,9 @@
               </a>
             </div>
           </div>
-          <div class="relative min-h-[230px] md:min-h-[360px] overflow-hidden">
-            <img src="${escapeOfferHtml(image)}" alt="${title}" class="absolute inset-0 w-full h-full object-cover" onerror="this.src='https://placehold.co/1200x700/4a0818/fde68a?text=Rick+Dresses+Special+Offer'">
-            <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-l from-transparent via-black/5 to-black/25"></div>
+          <div class="relative min-h-[230px] md:min-h-[360px] overflow-hidden ${image ? "" : "bg-gradient-to-br from-amber-200/20 via-rose-900/50 to-violet-950/70"}">
+            ${image ? `<img src="${escapeOfferHtml(image)}" alt="${title}" class="absolute inset-0 w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'">` : `<div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-white/90"><span class="text-6xl mb-3">✦</span><span class="text-sm font-extrabold tracking-[0.2em]">RICK DRESSES</span><span class="text-xs mt-2 text-white/70">SPECIAL COLLECTION</span></div>`}
+            <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-l from-transparent via-black/5 to-black/25 pointer-events-none"></div>
           </div>`;
         dots.innerHTML = slides.map((slide, index) => `
           <button type="button" onclick="goToSpecialOfferSlide(${index})" aria-label="Go to offer ${index + 1}" aria-current="${index === activeSpecialOfferIndex ? "true" : "false"}" class="h-2.5 rounded-full transition-all ${index === activeSpecialOfferIndex ? "w-8 bg-amber-500" : "w-2.5 bg-stone-300 hover:bg-amber-300"}"></button>
@@ -4810,27 +5100,26 @@
         specialOfferPreviewObjectUrl = URL.createObjectURL(file);
         const preview = document.getElementById("special-offer-image-preview");
         if (preview) preview.src = specialOfferPreviewObjectUrl;
-        if (status) status.textContent = `${file.name} selected • ${(file.size / 1024 / 1024).toFixed(2)} MB • will upload to Firebase when saved.`;
+        if (status) status.textContent = `${file.name} selected • ${(file.size / 1024 / 1024).toFixed(2)} MB • will be optimized and saved with this offer (no Storage upload).`;
       };
 
-      async function uploadSpecialOfferImage(file, offerId) {
-        if (!storage || !firebaseAuthUser || !isFirebaseReady) {
-          throw new Error("Firebase Storage is not ready. Please check your connection and try again.");
-        }
-        const safeFileName = String(file.name || "banner-image.jpg").replace(/[^a-zA-Z0-9._-]/g, "_").slice(-90);
-        const objectPath = `special-offers/${offerId}/${Date.now()}_${safeFileName}`;
-        const targetRef = storageReference(storage, objectPath);
-        const metadata = {
-          contentType: file.type || "image/jpeg",
-          cacheControl: "public,max-age=3600",
-          customMetadata: { uploadedBy: firebaseAuthUser.uid, offerId: String(offerId) },
-        };
-        const status = document.getElementById("special-offer-upload-status");
-        if (status) status.textContent = "Uploading banner image to Firebase Storage…";
-        const snapshot = await uploadBytes(targetRef, file, metadata);
-        const downloadUrl = await getDownloadURL(snapshot.ref);
-        if (status) status.textContent = "Image uploaded successfully. Saving offer…";
-        return downloadUrl;
+      async function prepareSpecialOfferImage(file) {
+        if (!file) return "";
+        if (!window.createImageBitmap) throw new Error("This browser cannot process the selected image. Please use a recent Chrome version.");
+        const bitmap = await createImageBitmap(file);
+        const maxWidth = 1200, maxHeight = 800;
+        const scale = Math.min(1, maxWidth / bitmap.width, maxHeight / bitmap.height);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        const ctx = canvas.getContext("2d", { alpha: false });
+        ctx.fillStyle = "#3b1023";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close?.();
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.70);
+        if (dataUrl.length > 1_200_000) throw new Error("Image is still too large after compression. Please choose a smaller image (under about 1 MB after optimization).");
+        return dataUrl;
       }
 
       window.resetSpecialOfferForm = function () {
@@ -4863,23 +5152,27 @@
         const title = document.getElementById("special-offer-title").value.trim();
         const hiddenUrl = document.getElementById("special-offer-image-url");
         let image = safeOfferImageUrl(hiddenUrl?.value || "");
-        if (!title || (!pendingSpecialOfferImageFile && !image)) {
-          showToast("Enter a heading and choose a banner image file.", "error");
+        if (!title) {
+          showToast("Please enter a heading for this offer.", "error");
+          document.getElementById("special-offer-title")?.focus();
           return;
         }
         const idInput = document.getElementById("special-offer-id").value.trim();
         const existing = specialOffers.find((offer) => offer.id === idInput);
         const id = existing ? existing.id : `offer_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
         const saveButton = document.getElementById("special-offer-save-btn");
-        if (saveButton) { saveButton.disabled = true; saveButton.textContent = "Uploading & Saving…"; }
+        if (saveButton) { saveButton.disabled = true; saveButton.textContent = "Saving offer…"; }
         try {
           if (pendingSpecialOfferImageFile) {
-            image = await uploadSpecialOfferImage(pendingSpecialOfferImageFile, id);
+            const status = document.getElementById("special-offer-upload-status");
+            if (status) status.textContent = "Optimizing image…";
+            image = await prepareSpecialOfferImage(pendingSpecialOfferImageFile);
             if (hiddenUrl) hiddenUrl.value = image;
-            pendingSpecialOfferImageFile = null;
-            const imageInput = document.getElementById("special-offer-image-file");
-            if (imageInput) imageInput.value = "";
           }
+          // No new file selected: preserve the current image when editing, or save text-only slide.
+          pendingSpecialOfferImageFile = null;
+          const imageInput = document.getElementById("special-offer-image-file");
+          if (imageInput) imageInput.value = "";
           const record = {
             id,
             title,
@@ -4899,18 +5192,23 @@
           else specialOffers.push(record);
           const saved = await persistSpecialOffers();
           if (saved) {
+            await publishRickDressesAnnouncement({
+              type: "special_offer", title: record.title || "New Special Offer",
+              body: record.subtitle || record.description || "Explore the latest collection at Rick Dresses.",
+              itemId: record.id, url: location.origin + location.pathname + "#special-offers-section"
+            });
             resetSpecialOfferForm();
-            showToast("Special Offer image uploaded and published live!");
+            showToast("Special Offer saved and published live!");
           } else if (saveButton) {
             saveButton.disabled = false;
             saveButton.textContent = existing ? "Update Offer Slide" : "Save Offer Slide";
           }
         } catch (err) {
-          console.error("Special offer image upload failed:", err);
+          console.error("Special offer save failed:", err);
           if (saveButton) { saveButton.disabled = false; saveButton.textContent = existing ? "Update Offer Slide" : "Save Offer Slide"; }
           const uploadStatus = document.getElementById("special-offer-upload-status");
           if (uploadStatus) uploadStatus.textContent = `Upload failed: ${err?.code || err?.message || "Unknown error"}`;
-          showToast(`Banner upload failed: ${err?.message || err}. Enable Firebase Storage and check Storage Rules.`, "error");
+          showToast(`Could not save offer: ${err?.message || err}`, "error");
         }
       };
 
@@ -4927,7 +5225,7 @@
         document.getElementById("special-offer-subtitle").value = offer.subtitle || "";
         document.getElementById("special-offer-description").value = offer.description || "";
         document.getElementById("special-offer-image-url").value = offer.image || "";
-        document.getElementById("special-offer-upload-status").textContent = offer.image ? "Current banner image is saved. Choose a new file to replace it." : "No saved image. Please select a banner file.";
+        document.getElementById("special-offer-upload-status").textContent = offer.image ? "Current image is saved with this offer. Choose a new file to replace it, or leave blank for no image." : "No image saved. You can publish this offer without an image.";
         document.getElementById("special-offer-button-text").value = offer.buttonText || "Explore Collection";
         document.getElementById("special-offer-button-link").value = offer.buttonLink || "#catalog-section";
         document.getElementById("special-offer-active").checked = offer.active !== false;
@@ -4982,6 +5280,7 @@
               bills,
               scheduledEntries,
               specialOffers,
+              headerContentSettings,
               shopSettings,
             }),
           );
@@ -5005,6 +5304,7 @@
           if (Array.isArray(data.scheduledEntries))
             scheduledEntries = data.scheduledEntries;
           if (Array.isArray(data.specialOffers)) specialOffers = data.specialOffers;
+          if (data.headerContentSettings) headerContentSettings = { ...headerContentSettings, ...data.headerContentSettings, images: Array.isArray(data.headerContentSettings.images) ? data.headerContentSettings.images : headerContentSettings.images };
           if (data.shopSettings)
             shopSettings = { ...shopSettings, ...data.shopSettings };
           return true;
@@ -5136,6 +5436,25 @@
         if(btn){btn.textContent=orderSoundEnabled?"🔔 New-order sound is ON":"🔕 Enable new-order sound";btn.setAttribute("aria-pressed",String(orderSoundEnabled));}
       });
 
+      let rdLoaderCount = 0;
+      let rdLoaderTimer = null;
+      window.showRDLoading = function(message = "Please wait...") {
+        rdLoaderCount++;
+        const overlay = document.getElementById("rd-global-loader");
+        const caption = document.getElementById("rd-loader-caption");
+        if (caption) caption.textContent = message;
+        if (rdLoaderTimer) clearTimeout(rdLoaderTimer);
+        rdLoaderTimer = setTimeout(() => { if (overlay) { overlay.classList.add("is-visible"); overlay.setAttribute("aria-hidden", "false"); } }, 160);
+      };
+      window.hideRDLoading = function() {
+        rdLoaderCount = Math.max(0, rdLoaderCount - 1);
+        if (rdLoaderCount) return;
+        if (rdLoaderTimer) clearTimeout(rdLoaderTimer);
+        rdLoaderTimer = null;
+        const overlay = document.getElementById("rd-global-loader");
+        if (overlay) { overlay.classList.remove("is-visible"); overlay.setAttribute("aria-hidden", "true"); }
+      };
+
       function compressImageFile(
         file,
         maxWidth = 500,
@@ -5222,6 +5541,7 @@
       }
 
       async function initApp() {
+        window.showRDLoading("Loading Rick Dresses...");
         loadLocalPrefs();
         if (
           window.__pendingLanguage &&
@@ -5240,6 +5560,7 @@
 
         // Automatically authenticate anonymously and attach real-time onSnapshot listeners
         await startAutomaticFirebaseSync();
+        window.hideRDLoading();
 
         // Replay any interactions triggered before module loaded
         if (
@@ -5549,6 +5870,17 @@
             },
           );
 
+          const headerContentRef = collection(db, "artifacts", appId, "public", "data", "headerContent");
+          onSnapshot(headerContentRef, (snapshot) => {
+            if (snapshot.docs.length) {
+              const cloudHeader = Object.fromEntries(snapshot.docs.map((item) => [item.id, item.data()]));
+              headerContentSettings = { ...defaultHeaderContent, ...cloudHeader, images: Array.isArray(cloudHeader.images) ? cloudHeader.images : defaultHeaderContent.images };
+              saveLocalSnapshot(); applyHeaderContent();
+              if (isAdminAuthenticated && !document.getElementById("admin-tab-header-control")?.classList.contains("hidden")) loadHeaderControlForm();
+              const status = document.getElementById("header-control-sync-status"); if (status) status.textContent = "Connected • Live sync";
+            }
+          }, (err) => reportFirebaseIssue("Header content read", err));
+
           onSnapshot(
             settingsDoc,
             (docSnap) => {
@@ -5599,6 +5931,7 @@
       }
 
       function refreshAllUI() {
+        applyHeaderContent();
         const loader = document.getElementById("store-loading");
         if (loader) loader.classList.add("hidden");
         renderCategoryFiltersAndDropdowns();
@@ -5768,6 +6101,7 @@
         const file = e.target.files[0];
         if (!file) return;
         try {
+          window.showRDLoading("Preparing product photo...");
           const compressed = await compressImageFile(file, 500, 500, 0.75);
           pendingProductImageBase64 = compressed;
           document.getElementById("prod-image-url").value = "";
@@ -5778,7 +6112,7 @@
           showToast("Image uploaded & optimized!");
         } catch (err) {
           showToast(err.message, "error");
-        }
+        } finally { window.hideRDLoading(); }
       };
 
       window.handleProductImageUrlInput = function () {
@@ -5839,6 +6173,7 @@
         };
 
         try {
+          window.showRDLoading(editId ? "Updating product..." : "Adding product...");
           if (editId) {
             if (isFirebaseReady && db && firebaseAuthUser) {
               await updateDoc(
@@ -5881,10 +6216,16 @@
             }
             showToast(`Added "${name}" to catalog`);
           }
+          await publishRickDressesAnnouncement({
+            type: editId ? "product_update" : "new_product",
+            title: editId ? `Product updated: ${name}` : `New product: ${name}`,
+            body: description || `Explore ${name} at Rick Dresses.`,
+            itemId: editId || name, url: location.origin + location.pathname + "#catalog-section"
+          });
           cancelEditProduct();
         } catch (err) {
           showToast("Error saving product", "error");
-        }
+        } finally { window.hideRDLoading(); }
       };
 
       window.startEditProduct = function (productId) {
@@ -5990,6 +6331,7 @@
         const file = e.target.files[0];
         if (!file) return;
         try {
+          window.showRDLoading("Preparing your profile photo...");
           const compressed = await compressImageFile(file, 260, 260, 0.75);
           pendingSignupAvatarBase64 = compressed;
           const prev = document.getElementById("reg-avatar-preview");
@@ -6000,7 +6342,7 @@
             .classList.add("hidden");
         } catch (err) {
           showToast(err.message, "error");
-        }
+        } finally { window.hideRDLoading(); }
       };
 
       window.handleUserRegister = async function (e) {
@@ -6146,6 +6488,7 @@
         const file = e.target.files[0];
         if (!file || !loggedInCustomer) return;
         try {
+          window.showRDLoading("Updating profile photo...");
           const compressed = await compressImageFile(file, 260, 260, 0.75);
           if (isFirebaseReady && db && firebaseAuthUser) {
             await updateDoc(
@@ -6172,7 +6515,7 @@
           showToast("Profile picture updated!");
         } catch (err) {
           showToast(err.message, "error");
-        }
+        } finally { window.hideRDLoading(); }
       };
 
       window.handleUpdateUserProfile = async function (e) {
@@ -6711,7 +7054,8 @@
             return `
                     <div class="rounded-2xl border overflow-hidden shadow-xs card-hover flex flex-col theme-surface product-open-card" role="button" tabindex="0" aria-label="View ${p.name} details" onclick="openProductDetails('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetails('${p.id}')}">
                         <div class="relative h-60 product-card-image overflow-hidden theme-muted">
-                            <img src="${imgUrl}" onerror="this.src='${getFallbackImage(p.category)}'" alt="${p.name}" class="w-full h-full object-cover">
+                            <div class="product-image-loader absolute inset-0 z-[1] flex items-center justify-center bg-black/5 pointer-events-none"><span class="rd-gradient-ring" style="width:38px;height:38px;padding:4px;margin:0"></span></div>
+                            <img src="${imgUrl}" onload="this.previousElementSibling?.remove()" onerror="this.previousElementSibling?.remove();this.src='${getFallbackImage(p.category)}'" alt="${p.name}" class="w-full h-full object-cover">
                             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold theme-accent-bg">
                                 ${p.category}
                             </span>
@@ -6782,7 +7126,7 @@
           const product = products.find(p => p.id === r.productId);
           return `<article class="rounded-xl border theme-muted p-3 flex flex-wrap items-start justify-between gap-3">
             <div class="min-w-0 flex-1"><div class="font-bold text-sm">${rdEsc(r.customerName || "Customer")} · <span class="text-amber-500">${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</span></div>
-            <p class="text-xs theme-text-muted">${rdEsc(product?.name || "Product review")} · ${r.createdAt ? new Date(r.createdAt).toLocaleString("en-IN") : ""}</p><p class="text-sm mt-1">${rdEsc(r.comment)}</p></div>
+            <p class="text-xs theme-text-muted">${rdEsc(product?.name || "Product review")} · ${r.createdAt ? new Date(r.createdAt).toLocaleString("en-IN") : ""}</p><p class="text-sm mt-1">${rdEsc(r.comment)}</p>${r.image?`<img src="${r.image}" alt="Customer review photo" class="mt-2 max-h-28 rounded-lg object-contain border">`:''}</div>
             <button onclick="adminDeleteProductReview('${rdEsc(r.id)}')" class="px-3 py-2 rounded-lg bg-rose-600 text-white text-xs font-bold">Delete</button></article>`;
         }).join("") : '<p class="text-sm theme-text-muted py-4">No product reviews yet.</p>';
         testimonialBox.innerHTML = customerTestimonials.length ? customerTestimonials.map(t => `<article class="rounded-xl border theme-muted p-3 flex flex-wrap justify-between gap-3"><div class="flex-1 min-w-0"><b>${rdEsc(t.customerName)}</b> · <span class="text-amber-500">${"★".repeat(Math.max(1,Math.min(5,Number(t.rating)||5)))}</span><p class="text-xs theme-text-muted">${rdEsc(t.source || "Rick Dresses Customer")}</p><p class="text-sm mt-1">${rdEsc(t.comment)}</p>${t.googleUrl?`<a class="text-xs underline" href="${rdEsc(t.googleUrl)}" target="_blank" rel="noopener">Google link</a>`:""}</div><button onclick="adminDeleteTestimonial('${rdEsc(t.id)}')" class="px-3 py-2 rounded-lg bg-rose-600 text-white text-xs font-bold">Delete</button></article>`).join("") : '<p class="text-sm theme-text-muted">No testimonials published yet.</p>';
@@ -6899,26 +7243,80 @@
             <div class="flex justify-between flex-wrap gap-2"><h3 class="text-xl font-black">Customer Reviews</h3><b class="text-amber-500">${stars(Math.round(avg))} <span class="text-xs theme-text-muted">${avg.toFixed(1)} / 5</span></b></div>
             <form onsubmit="submitProductReview(event,'${p.id}')" class="mt-4 p-4 rounded-xl border theme-muted space-y-3">
               <p class="text-sm font-bold">${loggedInCustomer?'Review as '+escapeProductText(loggedInCustomer.name):'Login required to write a review'}</p>
-              <select id="product-review-rating" class="w-full sm:w-52 p-2.5 rounded-lg border theme-surface" ${loggedInCustomer?'':'disabled'}><option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Very good</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Fair</option><option value="1">★☆☆☆☆ — Poor</option></select>
+              <p class="text-xs theme-text-muted">পণ্য হাতে পাওয়ার পরেই review দিতে পারবে।</p>
+              <input type="hidden" id="product-review-rating" value="5">
+              <div class="flex items-center gap-1" role="group" aria-label="Choose star rating">${[1,2,3,4,5].map(n=>`<button type="button" class="text-3xl leading-none text-amber-500 px-0.5" data-review-star="${n}" onclick="setProductReviewRating(${n})" ${loggedInCustomer?'':'disabled'} aria-label="${n} stars">★</button>`).join('')}<span id="product-review-rating-label" class="text-xs theme-text-muted ml-2">5/5</span></div>
               <textarea id="product-review-text" rows="3" maxlength="600" placeholder="Share your experience..." class="w-full p-3 rounded-lg border theme-surface" ${loggedInCustomer?'':'disabled'}></textarea>
+              <div class="space-y-2"><label for="product-review-image" class="text-xs font-bold theme-text-secondary">Add a product photo (optional)</label><input id="product-review-image" type="file" accept="image/jpeg,image/png,image/webp" class="block w-full text-xs" ${loggedInCustomer?'':'disabled'}><img id="product-review-image-preview" class="hidden max-h-48 rounded-xl object-contain border theme-surface" alt="Review photo preview"><p class="text-[11px] theme-text-muted">পণ্য হাতে পাওয়ার পর নিজের তোলা ছবি দিতে পারবে। ছবি দেওয়া বাধ্যতামূলক নয়।</p></div>
               <button type="submit" class="px-5 py-2.5 rounded-xl theme-accent-bg text-sm font-bold disabled:opacity-40" ${loggedInCustomer?'':'disabled'}>${loggedInCustomer?'Submit Review':'Login to Review'}</button>
               ${loggedInCustomer?'':'<button type="button" onclick="closeModal(\'product-detail-modal\');openUserAuthOrProfile()" class="ml-2 text-sm underline font-bold">Login / Register</button>'}
+              <p id="product-review-eligibility" class="text-xs theme-text-muted"></p>
             </form>
-            <div class="mt-4 space-y-3">${reviews.length?reviews.map(r=>`<article class="p-4 rounded-xl border theme-surface"><div class="flex justify-between gap-2"><b class="text-sm">${escapeProductText(r.customerName||"Customer")}</b><span class="text-amber-500">${stars(r.rating)}</span></div><p class="text-sm theme-text-secondary mt-2 whitespace-pre-wrap">${escapeProductText(r.comment||"")}</p><time class="text-[11px] theme-text-muted block mt-2">${r.createdAt?new Date(r.createdAt).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}):""}</time></article>`).join(""):'<p class="text-sm text-center theme-text-muted py-5">No customer reviews yet.</p>'}</div>
+            <div class="mt-4 space-y-3">${reviews.length?reviews.map(r=>`<article class="p-4 rounded-xl border theme-surface"><div class="flex justify-between gap-2"><b class="text-sm">${escapeProductText(r.customerName||"Customer")}</b><span class="text-amber-500">${stars(r.rating)}</span></div><p class="text-sm theme-text-secondary mt-2 whitespace-pre-wrap">${escapeProductText(r.comment||"")}</p>${r.image?`<img src="${r.image}" alt="Customer product review photo" class="mt-3 max-h-64 w-auto rounded-xl border object-contain cursor-zoom-in" onclick="openLightbox(this.src,'Customer review photo')">`:''}<time class="text-[11px] theme-text-muted block mt-2">${r.createdAt?new Date(r.createdAt).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}):""}</time></article>`).join(""):'<p class="text-sm text-center theme-text-muted py-5">No customer reviews yet.</p>'}</div>
           </section>`;
+        const eligible = customerHasDeliveredProduct(productId);
+        const form = target.querySelector('form[onsubmit^="submitProductReview"]');
+        if (form && loggedInCustomer && !eligible) {
+          form.querySelectorAll("input,textarea,button").forEach(el => { el.disabled = true; });
+          const msg = document.getElementById("product-review-eligibility");
+          if (msg) msg.textContent = "এই পণ্যটি তোমার account-এর Delivered order-এ পাওয়া গেলে review দিতে পারবে।";
+        } else if (form && eligible) {
+          const msg = document.getElementById("product-review-eligibility"); if (msg) msg.textContent = "Verified purchase — you can review this delivered product.";
+        }
+        setProductReviewRating(5);
       }
+      function customerHasDeliveredProduct(productId) {
+        if (!loggedInCustomer) return false;
+        return orders.some(o => o.status === "Delivered" &&
+          (o.userId === loggedInCustomer.id || (loggedInCustomer.phone && o.customerPhone === loggedInCustomer.phone)) &&
+          Array.isArray(o.items) && o.items.some(item => item.id === productId));
+      }
+      window.setProductReviewRating = function(rating) {
+        const value = Math.max(1, Math.min(5, Number(rating) || 5));
+        const input = document.getElementById("product-review-rating"); if (input) input.value = String(value);
+        document.querySelectorAll("[data-review-star]").forEach(btn => {
+          const n = Number(btn.dataset.reviewStar); btn.style.opacity = n <= value ? "1" : ".3";
+          btn.setAttribute("aria-pressed", n === value ? "true" : "false");
+        });
+        const label = document.getElementById("product-review-rating-label"); if (label) label.textContent = `${value}/5`;
+      };
+      async function compressCustomerReviewImage(file) {
+        if (!file) return "";
+        if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("Choose a JPG, PNG or WEBP photo.");
+        if (file.size > 10 * 1024 * 1024) throw new Error("Photo must be smaller than 10 MB.");
+        const bitmap = window.createImageBitmap ? await createImageBitmap(file) : await new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};img.onerror=()=>reject(new Error("Could not read photo."));img.src=url;});
+        const scale = Math.min(1, 900 / bitmap.width, 900 / bitmap.height);
+        const canvas = document.createElement("canvas"); canvas.width=Math.max(1,Math.round(bitmap.width*scale)); canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+        const ctx=canvas.getContext("2d",{alpha:false}); ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height); ctx.drawImage(bitmap,0,0,canvas.width,canvas.height); bitmap.close?.();
+        const data=canvas.toDataURL("image/jpeg",0.62); if(data.length>380000) throw new Error("Photo is too large after compression. Choose a smaller photo."); return data;
+      }
+      document.addEventListener("change", (event) => {
+        if (event.target?.id !== "product-review-image") return;
+        const file = event.target.files?.[0]; const preview = document.getElementById("product-review-image-preview");
+        if (!preview) return;
+        if (!file) { preview.classList.add("hidden"); preview.removeAttribute("src"); return; }
+        if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { event.target.value=""; showToast("Choose a JPG, PNG or WEBP photo.","error"); return; }
+        const oldUrl=preview.dataset.objectUrl; if(oldUrl) URL.revokeObjectURL(oldUrl);
+        const url=URL.createObjectURL(file); preview.dataset.objectUrl=url; preview.src=url; preview.classList.remove("hidden");
+      });
       window.submitProductReview = async function(event, productId) {
         event.preventDefault();
         if (!loggedInCustomer) { showToast("Please login before reviewing.", "error"); openUserAuthOrProfile(); return; }
+        if (!customerHasDeliveredProduct(productId)) { showToast("You can review this product after your order is marked Delivered.", "error"); return; }
         const comment = document.getElementById("product-review-text").value.trim();
         const rating = Number(document.getElementById("product-review-rating").value||5);
+        const photoFile = document.getElementById("product-review-image")?.files?.[0] || null;
         if (!comment) { showToast("Please write a review.", "info"); return; }
-        const item = {productId,userId:loggedInCustomer.id,customerName:loggedInCustomer.name,rating,comment,createdAt:Date.now()};
+        const submitBtn = event.submitter; if (submitBtn) { submitBtn.disabled=true; submitBtn.textContent="Submitting…"; }
         try {
+          const image = photoFile ? await compressCustomerReviewImage(photoFile) : "";
+          const item = {productId,userId:loggedInCustomer.id,customerName:loggedInCustomer.name,rating,comment,image,createdAt:Date.now(),verifiedPurchase:true};
           if (isFirebaseReady && db && firebaseAuthUser) await addDoc(collection(db,"artifacts",appId,"public","data","productReviews"),item);
-          else { productReviews.unshift({id:"review_"+Date.now(),...item}); localStorage.setItem("rick_dresses_product_reviews",JSON.stringify(productReviews)); renderProductDetail(productId); }
-          showToast("Thank you! Your review has been submitted.");
-        } catch(err) { showToast("Could not submit review.", "error"); }
+          else { productReviews.unshift({id:"review_"+Date.now(),...item}); localStorage.setItem("rick_dresses_product_reviews",JSON.stringify(productReviews)); }
+          showToast("Thank you! Your verified-purchase review has been submitted.");
+          renderProductDetail(productId);
+        } catch(err) { console.error("Product review submit failed:",err); showToast(`Could not submit review: ${err.message||"Please try again."}`, "error"); }
+        finally { if (submitBtn) { submitBtn.disabled=false; submitBtn.textContent="Submit Review"; } }
       };
 
       window.addToCart = function (productId) {
@@ -7152,17 +7550,19 @@
         document
           .querySelectorAll(".admin-tab-content")
           .forEach((el) => el.classList.add("hidden"));
-        document
-          .getElementById("admin-tab-" + tabName)
-          .classList.remove("hidden");
+        const activePanel = document.getElementById("admin-tab-" + tabName);
+        if (!activePanel) return;
+        activePanel.classList.remove("hidden");
 
         document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
           btn.className =
             "admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold theme-surface border whitespace-nowrap transition flex items-center gap-2";
         });
-        document.getElementById("tab-btn-" + tabName).className =
+        const activeTabButton = document.getElementById("tab-btn-" + tabName);
+        if (activeTabButton) activeTabButton.className =
           "admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold theme-accent-bg shadow-xs whitespace-nowrap transition flex items-center gap-2";
 
+        if (tabName === "header-control") loadHeaderControlForm();
         if (tabName === "payment") syncPaymentQrDisplays();
         if (tabName === "analytics") renderMonthlySalesGraph();
         if (tabName === "admin-settings") {
@@ -7546,6 +7946,21 @@
           .join("");
       };
 
+      window.deleteStoreOrder = async function (orderId) {
+        if (!isAdminAuthenticated) { showToast("Admin login required.", "error"); return; }
+        const order = orders.find((item) => item.id === orderId);
+        if (!order || !confirm(`Delete order ${order.orderNumber || orderId}? This cannot be undone.`)) return;
+        try {
+          if (isFirebaseReady && db && firebaseAuthUser) {
+            await deleteDoc(doc(db, "artifacts", appId, "public", "data", "orders", orderId));
+          }
+          orders = orders.filter((item) => item.id !== orderId);
+          saveLocalSnapshot();
+          refreshAllUI();
+          showToast("Order deleted.", "info");
+        } catch (err) { showToast(`Could not delete order: ${err?.message || err}`, "error"); }
+      };
+
       window.updateOrderStatus = async function (orderId, newStatus) {
         if (isFirebaseReady && db && firebaseAuthUser) {
           await updateDoc(
@@ -7656,12 +8071,14 @@
                                 <button onclick="convertOrderToBill('${o.id}')" class="px-3 py-1.5 rounded-lg theme-accent-btn text-xs font-bold">
                                     Make Bill
                                 </button>
+                                <button onclick="deleteStoreOrder('${o.id}')" title="Delete order" aria-label="Delete order ${escapeProductText(o.orderNumber || "")}" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold"><i data-lucide="trash-2" class="w-3.5 h-3.5 inline-block"></i> Delete</button>
                             </div>
                         </div>
                     </div>
                 `;
           })
           .join("");
+        refreshIcons();
       }
 
       // POS Billing
@@ -7957,6 +8374,21 @@
           "₹" + Number(bill.grandTotal).toFixed(2);
       };
 
+      window.deleteSavedBill = async function (billId) {
+        if (!isAdminAuthenticated) { showToast("Admin login required.", "error"); return; }
+        const bill = bills.find((item) => item.id === billId);
+        if (!bill || !confirm(`Delete invoice #${bill.invoiceNumber || billId}? This cannot be undone.`)) return;
+        try {
+          if (isFirebaseReady && db && firebaseAuthUser) {
+            await deleteDoc(doc(db, "artifacts", appId, "public", "data", "bills", billId));
+          }
+          bills = bills.filter((item) => item.id !== billId);
+          saveLocalSnapshot();
+          renderRecentBills();
+          showToast("Bill deleted.", "info");
+        } catch (err) { showToast(`Could not delete bill: ${err?.message || err}`, "error"); }
+      };
+
       function renderRecentBills() {
         const container = document.getElementById("recent-bills-list");
         if (!container) return;
@@ -7975,11 +8407,13 @@
                     <div class="flex items-center gap-3">
                         <span class="font-extrabold text-emerald-600 text-sm">₹${Number(b.grandTotal).toLocaleString("en-IN")}</span>
                         <button onclick="loadSavedBillToPreview('${b.id}')" class="px-2.5 py-1.5 rounded-lg border theme-surface font-semibold">View</button>
+                        <button onclick="deleteSavedBill('${b.id}')" title="Delete bill" aria-label="Delete bill ${escapeOfferHtml(b.invoiceNumber || "")}" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold"><i data-lucide="trash-2" class="w-3.5 h-3.5 inline-block"></i> Delete</button>
                     </div>
                 </div>
             `,
           )
           .join("");
+        refreshIcons();
       }
 
       ["bill-cust-name", "bill-cust-phone", "bill-cust-address"].forEach(
@@ -8021,6 +8455,16 @@
       #rd-ai-messages, #rd-ai-questions { scrollbar-width: thin; }
     </style>
     <!-- RD-AI Assistant and Back-to-top -->
+    <div id="rd-install-guide-modal" class="fixed inset-0 z-[150] hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="rd-install-guide-title">
+      <div class="w-full max-w-md rounded-2xl border theme-surface p-5 shadow-2xl space-y-3">
+        <div class="flex items-center justify-between gap-3"><h3 id="rd-install-guide-title" class="font-extrabold text-lg theme-text-primary">Install Rick Dresses</h3><button type="button" onclick="closeModal('rd-install-guide-modal')" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+        <p id="rd-install-guide-message" class="text-sm theme-text-secondary">Follow your browser's install prompt to add Rick Dresses to your home screen.</p>
+        <ol id="rd-install-guide-steps" class="list-decimal pl-5 text-sm theme-text-primary space-y-2"><li>Open the browser menu (⋮).</li><li>Choose “Install app” or “Add to Home Screen”.</li><li>Confirm Install / Add.</li></ol>
+        <button type="button" onclick="closeModal('rd-install-guide-modal')" class="w-full theme-accent-bg rounded-xl py-2.5 font-bold">Got it</button>
+      </div>
+    </div>
+    <div id="rd-global-loader" role="status" aria-live="polite" aria-hidden="true"><div class="rd-loader-card"><div class="rd-gradient-ring" aria-hidden="true"></div><div class="rd-loader-caption" id="rd-loader-caption">Please wait...</div><div class="rd-loader-sub">Rick Dresses</div></div></div>
+
     <div id="rd-ai-panel" class="hidden fixed bottom-[88px] right-4 z-[90] w-[min(390px,calc(100vw-32px))] max-h-[min(680px,calc(100dvh-112px))] rounded-2xl border shadow-2xl theme-surface overflow-hidden flex flex-col" role="dialog" aria-label="Rick Dresses help assistant">
       <div class="theme-accent-bg px-4 py-3 flex items-center justify-between text-white shrink-0">
         <div class="flex items-center gap-2"><span class="text-xl" aria-hidden="true">🤖</span><div class="text-sm font-bold">Rick Dresses Help <span class="block text-[11px] font-normal opacity-90">বাংলা / English / हिन्दी</span></div></div>
@@ -8039,35 +8483,67 @@
     <button id="rd-back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="hidden fixed bottom-5 left-5 z-[80] rounded-full shadow-lg w-11 h-11 theme-accent-bg font-bold text-xl" aria-label="Back to top">↑</button>
 
     <script>
-      // Progressive Web App install support (Chrome / Edge / Android)
+      // Rick Dresses PWA install support with installed-state detection and guidance.
       (function () {
-        let deferredInstallPrompt = null;
-        const installButton = document.getElementById("install-app-btn");
+        window.deferredInstallPrompt = null;
+        window.rdJustInstalled = false;
+        const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+        window.refreshRickDressesInstallStatus = function () {
+          const installed = isStandalone() || window.rdJustInstalled === true;
+          const btn = document.getElementById("install-rick-dresses-btn");
+          const status = document.getElementById("install-rick-dresses-status");
+          if (btn) { btn.textContent = installed ? "Installed" : "Install"; btn.setAttribute("aria-disabled", String(installed)); }
+          if (status) status.textContent = installed ? "Rick Dresses is already installed on this device." : "Add Rick Dresses to your home screen for quick access.";
+          return installed;
+        };
         window.addEventListener("beforeinstallprompt", function (event) {
           event.preventDefault();
-          deferredInstallPrompt = event;
-          if (installButton) installButton.hidden = false;
+          window.deferredInstallPrompt = event;
+          window.refreshRickDressesInstallStatus();
         });
         window.addEventListener("appinstalled", function () {
-          deferredInstallPrompt = null;
-          if (installButton) installButton.hidden = true;
-          if (typeof window.showToast === "function") window.showToast("Rick Dresses app installed successfully!");
+          window.deferredInstallPrompt = null;
+          window.rdJustInstalled = true;
+          window.refreshRickDressesInstallStatus();
+          if (typeof window.showToast === "function") window.showToast("Rick Dresses installed successfully!");
         });
         window.installRickDressesApp = async function () {
-          if (!deferredInstallPrompt) {
-            alert("Install option is available from your browser menu: choose 'Install app' or 'Add to Home Screen'.");
-            return;
+          const guide = document.getElementById("rd-install-guide-modal");
+          const message = document.getElementById("rd-install-guide-message");
+          const steps = document.getElementById("rd-install-guide-steps");
+          if (window.refreshRickDressesInstallStatus()) {
+            if (message) message.textContent = "Rick Dresses is already installed on this device. You can open it from your home screen or app list.";
+            if (steps) steps.innerHTML = "<li>Find the Rick Dresses icon on your home screen or app list.</li><li>Tap it to open the app.</li></ol>";
+            guide?.classList.remove("hidden"); guide?.classList.add("flex"); return;
           }
-          deferredInstallPrompt.prompt();
-          await deferredInstallPrompt.userChoice;
-          deferredInstallPrompt = null;
-          if (installButton) installButton.hidden = true;
+          if (window.deferredInstallPrompt) {
+            const promptEvent = window.deferredInstallPrompt;
+            window.deferredInstallPrompt = null;
+            promptEvent.prompt();
+            const choice = await promptEvent.userChoice;
+            if (choice && choice.outcome === "accepted") {
+              if (message) message.textContent = "Installation started. After it finishes, Rick Dresses will appear in your app list.";
+            } else {
+              if (message) message.textContent = "Installation was not completed. You can install Rick Dresses later from this option.";
+            }
+            if (steps) steps.innerHTML = "<li>Follow the browser installation prompt.</li><li>Tap Install to confirm.</li>";
+          } else {
+            const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+            if (message) message.textContent = isIOS ? "To install on iPhone or iPad, use Safari's Share menu and choose Add to Home Screen." : "If the automatic install prompt is not available, use your browser menu to install the website.";
+            if (steps) steps.innerHTML = isIOS ? "<li>Open this website in Safari.</li><li>Tap the Share button.</li><li>Choose “Add to Home Screen”.</li><li>Tap Add.</li>" : "<li>Open Chrome or Edge menu (⋮).</li><li>Choose “Install app” or “Add to Home Screen”.</li><li>Confirm by tapping Install.</li>";
+          }
+          guide?.classList.remove("hidden"); guide?.classList.add("flex");
+          if (typeof refreshIcons === "function") refreshIcons();
         };
+        window.refreshRickDressesInstallStatus();
+        const pushStatus = document.getElementById("rd-push-status");
+        const pushButton = document.getElementById("rd-enable-push-btn");
+        if ("Notification" in window && Notification.permission === "granted") {
+          if (pushStatus) pushStatus.textContent = "Notification permission is allowed on this device. Tap Enable to register it for store updates.";
+        }
         if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
           window.addEventListener("load", function () {
-            navigator.serviceWorker.register("./sw.js").catch(function (error) {
-              console.warn("Rick Dresses offline support could not be enabled:", error);
-            });
+            navigator.serviceWorker.register("./sw.js").catch(function (error) { console.warn("Rick Dresses offline support could not be enabled:", error); });
           });
         }
       })();
